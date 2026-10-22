@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,163 +7,232 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Playfair+Display:italic,wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+              colors: {
+                sio: { gold: '#f2c94c', darkBg: '#020617', cardBg: '#090e1b', border: 'rgba(255, 255, 255, 0.08)' }
+              }
+            }
+          }
+        }
+    </script>
     <style>
-        :root { --sio-gold: #f2c94c; --sio-blue: #0a192f; }
-        body { font-family: 'Montserrat', sans-serif; background-color: #020617; color: white; overflow-x: hidden; scroll-behavior: smooth; }
-        .gold-text { color: var(--sio-gold); }
-        .gold-bg { background-color: var(--sio-gold); }
-        .btn-premium { background: linear-gradient(to right, #f2c94c, #ffd700); color: black; font-weight: 800; transition: 0.3s; cursor: pointer; border:none; }
-        .btn-premium:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(242, 201, 76, 0.3); }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #020617; color: #f8fafc; overflow-x: hidden; scroll-behavior: smooth; }
+        .gold-text { color: #f2c94c; }
+        .gold-bg { background-color: #f2c94c; }
+        .btn-premium { 
+            background: linear-gradient(135deg, #f2c94c 0%, #d4af37 100%); 
+            color: #030712; 
+            font-weight: 800; 
+            transition: all 0.3s ease; 
+            cursor: pointer; 
+            border: none;
+            box-shadow: 0 4px 20px rgba(242, 201, 76, 0.25);
+        }
+        .btn-premium:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(242, 201, 76, 0.4); }
         
         /* Tags */
-        .tag-venda { background: var(--sio-gold); color: black; font-weight: 900; position: absolute; top: 0.5rem; left: 0; z-index: 20; padding: 3px 10px; font-size: 8px; border-radius: 0 4px 4px 0; }
-        .tag-repasse { background: #ef4444; color: white; font-weight: 900; position: absolute; top: 0.5rem; left: 0; z-index: 20; padding: 3px 10px; font-size: 8px; border-radius: 0 4px 4px 0; }
+        .tag-venda { background: #f2c94c; color: #030712; font-weight: 800; position: absolute; top: 0.75rem; left: 0; z-index: 20; padding: 4px 12px; font-size: 9px; border-radius: 0 6px 6px 0; letter-spacing: 0.05em; box-shadow: 2px 4px 10px rgba(0,0,0,0.3); }
+        .tag-repasse { background: #ef4444; color: white; font-weight: 800; position: absolute; top: 0.75rem; left: 0; z-index: 20; padding: 4px 12px; font-size: 9px; border-radius: 0 6px 6px 0; letter-spacing: 0.05em; box-shadow: 2px 4px 10px rgba(0,0,0,0.3); }
         
-        .form-input { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem; border-radius: 0.5rem; outline: none; width: 100%; transition: 0.3s; color: white; font-size: 14px; }
-        .form-input:focus { border-color: var(--sio-gold); }
+        .form-input { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); padding: 0.85rem 1rem; border-radius: 0.75rem; outline: none; width: 100%; transition: all 0.3s; color: white; font-size: 14px; }
+        .form-input:focus { border-color: #f2c94c; background: rgba(255, 255, 255, 0.06); box-shadow: 0 0 15px rgba(242, 201, 76, 0.15); }
 
         /* Modal / Popups */
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 100; align-items: center; justify-content: center; backdrop-blur: 10px; padding: 20px; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(16px); padding: 16px; }
         .modal.active { display: flex; }
         
-        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--sio-gold); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #f2c94c; border-radius: 10px; }
+        
+        .glass-card {
+            background: rgba(13, 20, 38, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
     </style>
 </head>
-<body>
+<body class="flex flex-col min-h-screen">
 
+    <!-- MODAL DE DETALHES -->
     <div id="modalDetalhes" class="modal">
-        <div class="bg-[#0a192f] w-full max-w-5xl max-h-[90vh] rounded-2xl overflow-hidden border border-white/10 flex flex-col md:flex-row relative">
-            <button onclick="fecharModal()" class="absolute top-4 right-4 z-50 bg-black/50 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-500 transition"><i class="fa fa-times"></i></button>
+        <div class="glass-card w-full max-w-5xl max-h-[90vh] rounded-2xl overflow-hidden flex flex-col md:flex-row relative shadow-2xl">
+            <button onclick="fecharModal()" class="absolute top-4 right-4 z-50 bg-black/60 border border-white/10 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-500 hover:border-red-500 transition"><i class="fa fa-times text-white"></i></button>
             
             <div class="w-full md:w-1/2 h-64 md:h-auto bg-black relative">
-                <!-- Quadradinho para ver em Tela Cheia -->
-                <button onclick="verFotoTelaCheia()" class="absolute top-4 left-4 z-50 bg-black/70 border border-white/20 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-[#f2c94c] hover:text-black transition shadow-lg" title="Ver foto em tela cheia">
+                <button onclick="verFotoTelaCheia()" class="absolute top-4 left-4 z-50 bg-black/70 border border-white/20 w-10 h-10 rounded-xl flex items-center justify-center hover:bg-[#f2c94c] hover:text-black transition shadow-lg" title="Ver foto em tela cheia">
                     <i class="fa fa-expand text-sm"></i>
                 </button>
-
                 <div class="swiper modalSwiper h-full">
                     <div class="swiper-wrapper" id="modalImagens"></div>
                     <div class="swiper-pagination"></div>
                 </div>
             </div>
 
-            <div class="w-full md:w-1/2 p-8 overflow-y-auto custom-scrollbar">
+            <div class="w-full md:w-1/2 p-6 md:p-8 overflow-y-auto custom-scrollbar">
                 <div id="modalConteudo"></div>
             </div>
         </div>
     </div>
 
-    <header class="fixed w-full z-50 bg-[#0a192f]/90 backdrop-blur-md border-b border-white/10 px-6 py-3 flex justify-between items-center">
-        <img src="image/ChatGPT Image 23 de mar. de 2026, 00_26_06.png" alt="Sio Veículos" class="h-10 lg:h-12">
-        <nav class="hidden lg:flex gap-8 text-[11px] font-bold uppercase tracking-widest italic text-gray-400">
+    <!-- HEADER MODERNO -->
+    <header class="sticky top-0 z-40 bg-[#020617]/85 backdrop-blur-xl border-b border-white/5 px-6 lg:px-20 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <span class="font-black text-lg tracking-wider text-white">SIO <span class="gold-text">VEÍCULOS</span></span>
+        </div>
+        <nav class="hidden lg:flex gap-8 text-xs font-bold uppercase tracking-widest text-slate-400">
             <a href="#" class="gold-text">Início</a>
-            <a href="#estoque" class="hover:text-[#f2c94c] transition">Estoque</a>            
-            <a href="#avaliar" class="hover:text-[#f2c94c] transition">Consigne seu Carro</a>
-            <a href="#footer" class="hover:text-[#f2c94c] transition">Contato</a>
+            <a href="#estoque" class="hover:text-white transition">Estoque</a>            
+            <a href="#avaliar" class="hover:text-white transition">Consigne seu Carro</a>
+            <a href="#footer" class="hover:text-white transition">Contato</a>
         </nav>
-        <div class="flex gap-2">
-            <a href="https://linkbio.co/8032118YxdUf9" target="_blank" class="btn-premium px-4 py-2 text-[9px] uppercase rounded-sm">Fala com consultor</a>
+        <div>
+            <a href="https://linkbio.co/8032118YxdUf9" target="_blank" class="btn-premium px-5 py-2.5 text-[10px] uppercase rounded-xl tracking-wider font-extrabold flex items-center gap-2">
+                <i class="fab fa-whatsapp text-sm"></i> Falar com consultor
+            </a>
         </div>
     </header>
 
-    <section class="relative h-[80vh] flex items-center px-6 lg:px-20 overflow-hidden">
+    <!-- HERO SECTION -->
+    <section class="relative h-[85vh] flex items-center px-6 lg:px-20 overflow-hidden">
         <div class="absolute inset-0 -z-10">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#020617] via-transparent to-transparent"></div>
-            <img src="image/IMG_3793.PNG" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#020617] via-[#020617]/80 to-transparent z-10"></div>
+            <img src="image/IMG_3793.PNG" class="w-full h-full object-cover opacity-40 scale-105 transform">
         </div>
-        <div class="max-w-4xl pt-20">
-            <h1 class="text-4xl md:text-7xl font-black leading-none mb-4 uppercase italic">
-                SEU PRÓXIMO <br> <span class="font-serif-italic gold-text lowercase font-normal">veículo</span> ESTÁ AQUI.
+        <div class="max-w-3xl z-20 pt-10">
+            <span class="px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 inline-block mb-6">
+                Transparência e Qualidade Premium
+            </span>
+            <h1 class="text-4xl sm:text-7xl font-extrabold leading-tight mb-6 uppercase tracking-tight">
+                SEU PRÓXIMO <br> <span class="gold-text font-light italic lowercase">veículo</span> ESTÁ AQUI.
             </h1>
-            <p class="text-gray-300 text-lg max-w-xl mb-10 border-l-2 border-[#f2c94c] pl-6 italic">Transparência e qualidade premium em São Luís - MA.</p>
+            <p class="text-slate-400 text-sm sm:text-base max-w-lg mb-8 border-l-2 border-[#f2c94c] pl-4">
+                Veículos revisados, procedência garantida e as melhores condições de São Luís - MA.
+            </p>
         </div>
     </section>
 
-    <section class="bg-[#0f172a] py-6 px-6 lg:px-20 -mt-10 relative z-10 border-y border-white/5 shadow-2xl">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
-            <input type="text" id="filtroNome" placeholder="Qual carro você busca?" class="bg-black/40 border border-white/10 p-3 text-sm rounded outline-none focus:border-[#f2c94c] text-white">
-            <select id="filtroTipo" class="bg-black/40 border border-white/10 p-3 text-sm rounded outline-none focus:border-[#f2c94c] text-white">
-                <option value="">Todas as Categorias</option>
-                <option value="Venda">Garantia Siô (Convencional)</option>
-                <option value="Repasse">Oportunidade Repasse</option>
-            </select>
-            <button onclick="filtrarEstoque()" class="btn-premium uppercase text-xs font-bold p-3">Filtrar Estoque</button>
+    <!-- BARRA DE FILTRO FLUTUANTE -->
+    <section class="max-w-6xl mx-auto px-6 w-full -mt-12 relative z-30">
+        <div class="glass-card p-4 sm:p-6 rounded-2xl shadow-2xl grid grid-cols-1 md:grid-cols-3 gap-4 border border-white/10">
+            <div class="relative">
+                <i class="fa fa-search absolute left-4 top-3.5 text-slate-500 text-sm"></i>
+                <input type="text" id="filtroNome" placeholder="Qual carro você busca?" class="form-input pl-11">
+            </div>
+            <div>
+                <select id="filtroTipo" class="form-input">
+                    <option value="">Todas as Categorias</option>
+                    <option value="Venda">Garantia Siô (Convencional)</option>
+                    <option value="Repasse">Oportunidade Repasse</option>
+                </select>
+            </div>
+            <button onclick="filtrarEstoque()" class="btn-premium uppercase text-xs tracking-wider rounded-xl py-3.5 font-bold flex items-center justify-center gap-2">
+                <i class="fa fa-filter"></i> Filtrar Estoque
+            </button>
         </div>
     </section>
 
-    <section id="estoque" class="py-24 px-2 sm:px-6 lg:px-20 max-w-[1400px] mx-auto">
-        <div class="flex justify-between items-end mb-8 px-2">
-            <h2 class="text-2xl sm:text-3xl font-black italic uppercase tracking-tighter">Show<span class="gold-text underline">Room</span></h2>
-            <button onclick="alert('Repasse: Veículos vendidos abaixo da tabela, no estado em que se encontram, sem garantia mecânica. Ideal para quem busca preço!')" class="text-[9px] sm:text-[10px] text-gray-500 hover:text-white flex items-center gap-1"><i class="fa fa-question-circle"></i> O QUE É REPASSE?</button>
+    <!-- SHOWROOM (ESTOQUE) -->
+    <section id="estoque" class="py-24 px-6 lg:px-20 max-w-[1400px] mx-auto w-full">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+            <div>
+                <span class="text-xs uppercase tracking-widest text-[#f2c94c] font-bold">Catálogo Exclusivo</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">SHOW<span class="gold-text">ROOM</span></h2>
+            </div>
+            <button onclick="alert('Repasse: Veículos vendidos abaixo da tabela, no estado em que se encontram, sem garantia mecânica. Ideal para quem busca preço!')" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 bg-white/5 px-4 py-2 rounded-xl border border-white/5 transition">
+                <i class="fa fa-info-circle text-[#f2c94c]"></i> O que é Repasse?
+            </button>
         </div>
         
-        <!-- Grid fixado estritamente em 3 colunas em qualquer tamanho de tela -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-6" id="vitrineEstoque"></div>
+        <!-- Grid Dinâmico em 3 Colunas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="vitrineEstoque"></div>
     </section>
 
-    <section id="avaliar" class="py-24 bg-[#050b18] px-6 lg:px-20 border-y border-white/5">
-        <div class="max-w-5xl mx-auto">
+    <!-- AVALIAÇÃO / CONSIGNAÇÃO -->
+    <section id="avaliar" class="py-24 bg-[#050b18] px-6 lg:px-20 border-y border-white/5 relative">
+        <div class="max-w-4xl mx-auto">
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-5xl font-black italic uppercase mb-4">VENDA OU CONSIGNE SEU VEÍCULO</h2>
-                <p class="text-gray-400 italic">Receba uma oferta real da Siô Veículos agora.</p>
+                <span class="text-xs uppercase tracking-widest text-[#f2c94c] font-bold">Avaliação Justa</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold uppercase mt-2">VENDA OU CONSIGNE SEU CARRO</h2>
+                <p class="text-slate-400 text-sm mt-2">Receba uma proposta real da Siô Veículos em poucos minutos.</p>
             </div>
 
-            <form id="formAvaliacaoPortal" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-black/40 p-6 md:p-10 rounded-2xl border border-[#f2c94c]/20">
-                <input type="text" id="av_modelo" placeholder="Marca / Modelo / Versão" class="form-input md:col-span-2" required>
-                <input type="text" id="av_km" placeholder="Quilometragem atual" class="form-input">
-                <input type="text" id="av_whatsapp" placeholder="Seu WhatsApp com DDD" class="form-input" required>
+            <form id="formAvaliacaoPortal" class="glass-card p-6 sm:p-10 rounded-2xl shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Marca / Modelo / Versão</label>
+                    <input type="text" id="av_modelo" placeholder="Ex: Jeep Compass Limited 2022" class="form-input" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Quilometragem</label>
+                    <input type="text" id="av_km" placeholder="Ex: 45.000 KM" class="form-input">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Seu WhatsApp</label>
+                    <input type="text" id="av_whatsapp" placeholder="(98) 99999-9999" class="form-input" required>
+                </div>
                 
-                <div class="md:col-span-2 grid grid-cols-2 gap-4 my-2">
-                    <label class="flex items-center gap-2 text-[11px] text-gray-400"><input type="checkbox" id="av_ipva"> IPVA Pago</label>
-                    <label class="flex items-center gap-2 text-[11px] text-gray-400"><input type="checkbox" id="av_chave"> Chave Reserva</label>
-                    <label class="flex items-center gap-2 text-[11px] text-gray-400"><input type="checkbox" id="av_manual"> Manual do Prop.</label>
-                    <label class="flex items-center gap-2 text-[11px] text-gray-400"><input type="checkbox" id="av_garantia"> Posso dar Garantia</label>
+                <div class="md:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-4 py-2 bg-black/20 p-4 rounded-xl border border-white/5">
+                    <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="av_ipva" class="rounded accent-yellow-500"> IPVA Pago</label>
+                    <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="av_chave" class="rounded accent-yellow-500"> Chave Reserva</label>
+                    <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="av_manual" class="rounded accent-yellow-500"> Manual</label>
+                    <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="av_garantia" class="rounded accent-yellow-500"> Garantia</label>
                 </div>
 
-                <div class="md:col-span-2 bg-yellow-500/10 p-4 rounded border border-yellow-500/20 mb-4">
-                    <p class="text-[10px] text-yellow-500 font-bold uppercase">💡 Dica Siô: Veículos com garantia podem valer até R$ 5.000 a mais!</p>
+                <div class="md:col-span-2 bg-yellow-500/10 p-4 rounded-xl border border-yellow-500/20 flex items-center gap-3">
+                    <i class="fa fa-lightbulb text-yellow-400 text-lg"></i>
+                    <p class="text-xs text-yellow-200">Veículos com revisões em dia e chave reserva podem ter valorização na avaliação.</p>
                 </div>
 
-                <div class="md:col-span-2 py-6 border-2 border-dashed border-white/10 rounded-xl text-center bg-white/5">
-                    <i class="fa fa-camera text-2xl gold-text mb-2"></i>
-                    <p class="text-[10px] text-gray-500 uppercase font-bold block mb-4 italic">Fotos do Veículo (Obrigatório)</p>
-                    <input type="file" id="av_fotos" multiple accept="image/*" class="text-xs mx-auto text-gray-500" required>
+                <div class="md:col-span-2 py-8 border-2 border-dashed border-white/10 rounded-2xl text-center bg-white/[0.02] hover:bg-white/[0.04] transition cursor-pointer" onclick="document.getElementById('av_fotos').click()">
+                    <i class="fa fa-camera text-3xl gold-text mb-2"></i>
+                    <p class="text-xs text-slate-300 font-bold block mb-1">Clique para enviar fotos do veículo</p>
+                    <span class="text-[10px] text-slate-500">Formatos aceitos: JPG, PNG (Múltiplas fotos)</span>
+                    <input type="file" id="av_fotos" multiple accept="image/*" class="hidden" required>
                 </div>
 
-                <button type="submit" id="btnEnviarAv" class="md:col-span-2 btn-premium py-4 rounded uppercase text-sm italic">
+                <button type="submit" id="btnEnviarAv" class="md:col-span-2 btn-premium py-4 rounded-xl uppercase text-xs tracking-wider font-extrabold">
                     Enviar para Avaliação Agora
                 </button>
             </form>
         </div>
     </section>
 
+    <!-- FOOTER -->
     <footer id="footer" class="py-16 px-6 lg:px-20 bg-[#020617] border-t border-white/5">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
             <div>
-                <img src="image/WhatsApp Image 2026-03-17 at 16.33.43.jpeg" class="h-12 mb-6 grayscale opacity-50">
-                <p class="text-xs text-gray-500 italic leading-relaxed">Qualidade, transparência e os melhores seminovos de São Luís. Venha nos visitar e realize seu sonho.</p>
+                <span class="font-black text-xl tracking-wider text-white block mb-4">SIO <span class="gold-text">VEÍCULOS</span></span>
+                <p class="text-xs text-slate-400 leading-relaxed">Qualidade, transparência e os melhores seminovos de São Luís. Venha nos visitar e realize seu sonho.</p>
                 <div class="flex gap-4 mt-6">
-                    <a href="https://www.instagram.com/sioveiculos" target="_blank" class="text-xl hover:gold-text"><i class="fab fa-instagram"></i></a>
-                    <a href="https://wa.me/559884609395" target="_blank" class="text-xl hover:gold-text"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/sioveiculos" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-[#f2c94c] hover:text-black transition"><i class="fab fa-instagram text-sm"></i></a>
+                    <a href="https://wa.me/559884609395" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-[#f2c94c] hover:text-black transition"><i class="fab fa-whatsapp text-sm"></i></a>
                 </div>
             </div>
             <div>
-                <h4 class="font-black italic uppercase text-sm mb-6 gold-text">Localização</h4>
-                <p class="text-xs text-gray-400 mb-2 font-bold uppercase">SÃO LUÍS - MA</p>
-                <a href="https://www.google.com/maps?q=-2.491750717163086,-44.25410079956055&z=17&hl=pt-BR" target="_blank" class="text-xs text-gray-500 hover:white">Clique para ver no Google Maps</a>
+                <h4 class="font-bold uppercase text-xs mb-4 tracking-wider text-slate-300">Localização</h4>
+                <p class="text-xs text-slate-400 mb-2 font-bold uppercase">SÃO LUÍS - MA</p>
+                <a href="https://www.google.com/maps?q=-2.491750717163086,-44.25410079956055&z=17&hl=pt-BR" target="_blank" class="text-xs text-[#f2c94c] hover:underline flex items-center gap-1.5 mt-2">
+                    <i class="fa fa-map-marker-alt"></i> Ver no Google Maps
+                </a>
             </div>
             <div>
-                <h4 class="font-black italic uppercase text-sm mb-6 gold-text">Atendimento Especializado</h4>
-                <a href="https://linkbio.co/8032118YxdUf9" target="_blank" class="btn-premium px-4 py-2 text-[9px] uppercase rounded-sm">Fala com consultor</a>
+                <h4 class="font-bold uppercase text-xs mb-4 tracking-wider text-slate-300">Atendimento</h4>
+                <a href="https://linkbio.co/8032118YxdUf9" target="_blank" class="btn-premium px-5 py-3 text-[10px] uppercase rounded-xl inline-block font-extrabold tracking-wider">
+                    Falar com consultor
+                </a>
             </div>
         </div>
-        <div class="text-center mt-20">
-            <p class="text-[9px] uppercase tracking-[0.5em] font-bold text-gray-800">Sio Veículos © 2026 | Developed with AI</p>
+        <div class="text-center mt-16 pt-8 border-t border-white/5">
+            <p class="text-[10px] uppercase tracking-[0.3em] font-semibold text-slate-600">Sio Veículos © 2026 | Desenvolvido com Alta Performance</p>
         </div>
     </footer>
 
+    <!-- SCRIPTS DO SISTEMA E FIREBASE -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
@@ -183,6 +252,7 @@
         const vitrine = document.getElementById('vitrineEstoque');
         
         window.swiperModalInstance = null;
+        window.estoqueData = [];
 
         onSnapshot(query(collection(db, "estoque"), orderBy("criadoEm", "desc")), (snapshot) => {
             window.estoqueData = [];
@@ -194,7 +264,7 @@
                 htmlAcumulado += criarTemplateCard(car); 
             });
             
-            vitrine.innerHTML = htmlAcumulado;
+            vitrine.innerHTML = htmlAcumulado || '<p class="col-span-3 text-center text-slate-500 py-12">Nenhum veículo disponível no momento.</p>';
             initSwipers();
         });
 
@@ -203,151 +273,151 @@
             const etiquetaTexto = car.tipo === 'Repasse' ? 'REPASSE' : 'GARANTIA';
             
             return `
-                <div class="bg-[#0a192f] border border-white/5 rounded-lg overflow-hidden shadow-2xl relative group cursor-pointer flex flex-col h-full transition-all hover:border-yellow-500/50" onclick="abrirDetalhes('${car.id}')">
+                <div class="glass-card rounded-2xl overflow-hidden relative group cursor-pointer flex flex-col h-full transition-all duration-300 hover:border-yellow-500/40 hover:shadow-xl hover:-translate-y-1" onclick="abrirDetalhes('${car.id}')">
                     
-                    <div class="relative aspect-[4/3] overflow-hidden shrink-0 bg-black">
+                    <div class="relative aspect-[16/10] overflow-hidden shrink-0 bg-black">
                         <div class="${tagClass}">${etiquetaTexto}</div>
                         <img src="${car.imagens[0]}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${car.nome}">
                     </div>
                     
-                    <div class="p-2 sm:p-4 flex flex-col flex-grow justify-between bg-[#061224]">
+                    <div class="p-5 flex flex-col flex-grow justify-between">
                         <div>
-                            <h3 class="text-[11px] sm:text-lg font-bold italic uppercase tracking-tighter truncate text-white leading-tight">${car.nome}</h3>
-                            
-                            <div class="flex gap-2 text-[8px] sm:text-xs text-gray-400 uppercase mt-1 font-semibold">
-                                <span>${car.ano}</span>
+                            <h3 class="text-base sm:text-lg font-bold uppercase tracking-tight text-white group-hover:text-yellow-400 transition">${car.nome}</h3>
+                            <div class="flex gap-3 text-xs text-slate-400 uppercase mt-2 font-medium">
+                                <span><i class="fa fa-calendar-alt text-yellow-500 mr-1"></i> ${car.ano}</span>
                                 <span>•</span>
-                                <span class="truncate">${car.km}K KM</span>
+                                <span><i class="fa fa-tachometer-alt text-yellow-500 mr-1"></i> ${car.km}K KM</span>
                             </div>
                         </div>
                         
-                        <div class="mt-3">
-                            <p class="gold-text text-[12px] sm:text-xl font-black italic leading-none">R$ ${car.preco}</p>
-                            
-                            <div class="mt-2 bg-white/5 py-1.5 text-[8px] sm:text-[10px] uppercase font-bold border border-white/5 rounded group-hover:bg-yellow-500 group-hover:text-black transition-all text-center">
-                                Ver Mais
+                        <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] text-slate-400 block uppercase">Valor à vista</span>
+                                <span class="gold-text text-lg sm:text-xl font-black italic">R$ ${car.preco}</span>
                             </div>
+                            <span class="bg-white/5 group-hover:bg-yellow-500 group-hover:text-black transition-all p-2.5 rounded-xl text-xs font-bold">
+                                <i class="fa fa-arrow-right"></i>
+                            </span>
                         </div>
                     </div>
                 </div>`;
         }
-        // --- SALVAR AVALIAÇÃO / CONSIGNAÇÃO NO FIREBASE ---
-const formAvaliacao = document.getElementById('formAvaliacaoPortal');
-if (formAvaliacao) {
-    formAvaliacao.onsubmit = async (e) => {
-        e.preventDefault();
-        const btn = document.getElementById('btnEnviarAv');
-        btn.disabled = true;
-        btn.innerText = "ENVIANDO DADOS...";
 
-        try {
-            const inputFotos = document.getElementById('av_fotos');
-            const files = Array.from(inputFotos.files || []);
-            const base64Imgs = [];
+        // SALVAR AVALIAÇÃO / CONSIGNAÇÃO NO FIREBASE
+        const formAvaliacao = document.getElementById('formAvaliacaoPortal');
+        if (formAvaliacao) {
+            formAvaliacao.onsubmit = async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('btnEnviarAv');
+                btn.disabled = true;
+                btn.innerText = "ENVIANDO DADOS...";
 
-            // Função interna para converter as fotos em String Base64 comprimida
-            const fileToBase64AndCompress = (file) => {
-                return new Promise((resolve) => {
-                    const reader = new FileReader();
-                    reader.readAsDataURL(file);
-                    reader.onload = (event) => {
-                        const img = new Image();
-                        img.src = event.target.result;
-                        img.onload = () => {
-                            const canvas = document.createElement('canvas');
-                            const maxWidth = 600; // Resolução otimizada para não travar o Firestore
-                            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-                            canvas.width = img.width * scale;
-                            canvas.height = img.height * scale;
-                            
-                            const ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                            resolve(canvas.toDataURL('image/jpeg', 0.5)); // Compactação agressiva de 50%
-                        };
+                try {
+                    const inputFotos = document.getElementById('av_fotos');
+                    const files = Array.from(inputFotos.files || []);
+                    const base64Imgs = [];
+
+                    const fileToBase64AndCompress = (file) => {
+                        return new Promise((resolve) => {
+                            const reader = new FileReader();
+                            reader.readAsDataURL(file);
+                            reader.onload = (event) => {
+                                const img = new Image();
+                                img.src = event.target.result;
+                                img.onload = () => {
+                                    const canvas = document.createElement('canvas');
+                                    const maxWidth = 600;
+                                    const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+                                    canvas.width = img.width * scale;
+                                    canvas.height = img.height * scale;
+                                    
+                                    const ctx = canvas.getContext('2d');
+                                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                                    resolve(canvas.toDataURL('image/jpeg', 0.5));
+                                };
+                            };
+                        });
                     };
-                });
+
+                    for (let file of files) {
+                        const imgComprimida = await fileToBase64AndCompress(file);
+                        base64Imgs.push(imgComprimida);
+                    }
+
+                    await addDoc(collection(db, "simulacoes"), {
+                        tipoLead: "Consignação",
+                        marcaModelo: document.getElementById('av_modelo').value,
+                        veiculoKm: document.getElementById('av_km').value,
+                        whatsappContato: document.getElementById('av_whatsapp').value,
+                        opcionais: {
+                            ipvaPago: document.getElementById('av_ipva').checked,
+                            chaveReserva: document.getElementById('av_chave').checked,
+                            manual: document.getElementById('av_manual').checked,
+                            garantia: document.getElementById('av_garantia').checked
+                        },
+                        imagens: base64Imgs,
+                        criadoEm: serverTimestamp()
+                    });
+
+                    alert("Proposta de consignação enviada com sucesso! Entraremos em contato via WhatsApp.");
+                    formAvaliacao.reset();
+
+                } catch (error) {
+                    console.error("Erro ao enviar consignação:", error);
+                    alert("Houve um erro ao enviar seus dados. Tente novamente.");
+                } finally {
+                    btn.disabled = false;
+                    btn.innerText = "Enviar para Avaliação Agora";
+                }
             };
-
-            // Processa todas as imagens anexadas pelo cliente
-            for (let file of files) {
-                const imgComprimida = await fileToBase64AndCompress(file);
-                base64Imgs.push(imgComprimida);
-            }
-
-            // Envia tudo organizadinho para a coleção "simulacoes" onde o painel Admin monitora
-            await addDoc(collection(db, "simulacoes"), {
-                tipoLead: "Consignação",
-                marcaModelo: document.getElementById('av_modelo').value,
-                veiculoKm: document.getElementById('av_km').value,
-                whatsappContato: document.getElementById('av_whatsapp').value,
-                opcionais: {
-                    ipvaPago: document.getElementById('av_ipva').checked,
-                    chaveReserva: document.getElementById('av_chave').checked,
-                    manual: document.getElementById('av_manual').checked,
-                    garantia: document.getElementById('av_garantia').checked
-                },
-                imagens: base64Imgs,
-                criadoEm: serverTimestamp()
-            });
-
-            alert("Proposta de consignação enviada com sucesso! Entraremos em contato via WhatsApp.");
-            formAvaliacao.reset();
-
-        } catch (error) {
-            console.error("Erro ao enviar consignação:", error);
-            alert("Houve um erro ao enviar seus dados. Tente novamente.");
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "Enviar para Avaliação Agora";
         }
-    };
-}
 
         window.abrirDetalhes = (id) => {
             const car = window.estoqueData.find(c => c.id === id);
+            if (!car) return;
             const modal = document.getElementById('modalDetalhes');
             const imagensContainer = document.getElementById('modalImagens');
             
-            imagensContainer.innerHTML = car.imagens.map(img => `<div class="swiper-slide flex items-center justify-center bg-black"><img src="${img}" class="slide-img w-full h-full object-cover"></div>`).join('');
+            imagensContainer.innerHTML = car.imagens.map(img => `<div class="swiper-slide flex items-center justify-center bg-black"><img src="${img}" class="w-full h-full object-cover"></div>`).join('');
             
             document.getElementById('modalConteudo').innerHTML = `
-                <h2 class="text-3xl font-black italic uppercase gold-text mb-1">${car.nome}</h2>
-                <p class="text-gray-400 text-xs uppercase mb-6 font-bold tracking-widest border-b border-white/10 pb-4">${car.modelo || ''}</p>
+                <h2 class="text-2xl sm:text-3xl font-black uppercase gold-text mb-1">${car.nome}</h2>
+                <p class="text-slate-400 text-xs uppercase mb-6 font-semibold tracking-wider border-b border-white/10 pb-4">${car.modelo || ''}</p>
                 
-                <div class="grid grid-cols-2 gap-4 mb-8">
-                    <div class="bg-white/5 p-3 rounded">
-                        <p class="text-[8px] text-gray-500 font-bold uppercase">VALOR</p>
-                        <p class="text-lg font-black italic text-white">R$ ${car.preco}</p>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase">VALOR</p>
+                        <p class="text-xl font-black gold-text">R$ ${car.preco}</p>
                     </div>
-                    <div class="bg-white/5 p-3 rounded">
-                        <p class="text-[8px] text-gray-500 font-bold uppercase">Tipo</p>
-                        <p class="text-lg font-black italic text-white">${car.tipo}</p>
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase">CATEGORIA</p>
+                        <p class="text-lg font-bold text-white">${car.tipo}</p>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-y-4 mb-8 text-[11px] font-bold uppercase">
+                <div class="grid grid-cols-2 gap-y-3 mb-6 text-xs font-bold uppercase text-slate-300 bg-white/5 p-4 rounded-xl border border-white/5">
                     <span><i class="fa fa-calendar gold-text mr-2"></i> ${car.ano}</span>
                     <span><i class="fa fa-tachometer-alt gold-text mr-2"></i> ${car.km} KM</span>
                     <span><i class="fa fa-shield-alt gold-text mr-2"></i> ${car.garantia || 'Consulte'}</span>
                     <span><i class="fa fa-key gold-text mr-2"></i> ${car.chave || 'Chave Reserva'}</span>
                 </div>
 
-                ${car.detalhes ? `<div class="bg-black/30 p-4 border-l-2 border-yellow-500 mb-8"><p class="text-xs italic text-gray-300">${car.detalhes}</p></div>` : ''}
+                ${car.detalhes ? `<div class="bg-black/40 p-4 rounded-xl border-l-2 border-yellow-500 mb-6"><p class="text-xs text-slate-300">${car.detalhes}</p></div>` : ''}
 
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10 mb-8">
-                    <h4 class="text-xs font-black uppercase mb-4 italic"><i class="fa fa-calculator mr-2 gold-text"></i> Simulação de Financiamento</h4>
-                    <input type="text" id="sim_nome" placeholder="Seu Nome" class="form-input mb-2" required>
-                    <input type="text" id="sim_cpf" placeholder="Numero para contato" class="form-input mb-2">
+                <div class="bg-white/5 p-5 rounded-xl border border-white/10 mb-6">
+                    <h4 class="text-xs font-black uppercase mb-4 text-yellow-400"><i class="fa fa-calculator mr-2"></i> Simulação de Financiamento</h4>
+                    <input type="text" id="sim_nome" placeholder="Seu Nome" class="form-input mb-3" required>
+                    <input type="text" id="sim_cpf" placeholder="Seu WhatsApp para contato" class="form-input mb-3">
                     <input type="number" id="sim_entrada" placeholder="Valor da Entrada (R$)" class="form-input mb-4" oninput="calcularSimulacao('${car.preco}', this.value)">
-                    <div id="resultadoSimulacao" class="hidden animate-pulse">
-                         <p class="text-[10px] text-gray-400 uppercase font-bold">Parcelas Estimadas (48x)</p>
-                         <p class="text-2xl font-black gold-text italic" id="valorParcela"></p>
+                    <div id="resultadoSimulacao" class="hidden">
+                         <p class="text-[10px] text-slate-400 uppercase font-bold">Parcelas Estimadas (48x)</p>
+                         <p class="text-2xl font-black gold-text" id="valorParcela"></p>
                     </div>
                 </div>
 
-                <div class="flex flex-col gap-2">
-                    <button onclick="enviarWhatsApp('${car.id}', 'negociar')" class="btn-premium w-full py-4 uppercase text-xs">Negociar Direto</button>
-                    <button onclick="enviarWhatsApp('${car.id}', 'simulacao')" class="bg-white/5 border border-white/10 w-full py-4 uppercase text-[10px] hover:bg-white/10 transition">Falar sobre a Simulação</button>
+                <div class="flex flex-col gap-3">
+                    <button onclick="enviarWhatsApp('${car.id}', 'negociar')" class="btn-premium w-full py-4 rounded-xl uppercase text-xs tracking-wider">Negociar Direto no WhatsApp</button>
+                    <button onclick="enviarWhatsApp('${car.id}', 'simulacao')" class="bg-white/5 border border-white/10 w-full py-4 rounded-xl uppercase text-xs hover:bg-white/10 transition font-bold">Falar sobre a Simulação</button>
                 </div>
             `;
 
@@ -410,12 +480,11 @@ if (formAvaliacao) {
                         veiculoNome: car.nome,
                         criadoEm: serverTimestamp()
                     });
-                    console.log("Simulação salva no Firebase!");
                 } catch (error) {
                     console.error("Erro ao salvar simulação: ", error);
                 }
 
-                msg += `\n\n*Dados da Simulação:* \nNome: ${nome}\nEntrada: R$ ${entrada}\n${pmt}\n\nGostaria de prosseguir com a análise!`;
+                msg += `\n\n*Dados da Simulação:* \nNome: ${nome}\nEntrada: R$ ${entrada}\n${pmt}\n\nGostaria de prosseguir!`;
             }
             
             window.open(`https://wa.me/559884609395?text=${encodeURIComponent(msg)}`, '_blank');
@@ -436,12 +505,11 @@ if (formAvaliacao) {
                 return matchesNome && matchesTipo;
             });
 
-            vitrine.innerHTML = filtrados.map(car => criarTemplateCard(car)).join('');
+            vitrine.innerHTML = filtrados.map(car => criarTemplateCard(car)).join('') || '<p class="col-span-3 text-center text-slate-500 py-12">Nenhum veículo encontrado com esses filtros.</p>';
             initSwipers();
         };
 
         function initSwipers() {
-            new Swiper(".mySwiper", { pagination: { el: ".swiper-pagination" }, loop: true });
             window.swiperModalInstance = new Swiper(".modalSwiper", { 
                 pagination: { el: ".swiper-pagination", clickable: true }, 
                 loop: true 
