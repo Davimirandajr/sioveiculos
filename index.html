@@ -253,7 +253,7 @@ header.scr .bar{height:58px}header.scr .bar img{height:40px}.bar,.bar img{transi
     <p class="eyebrow"><svg class="ico"><use href="#i-pin"/></svg> São Luís - MA</p>
     <h1>Seu próximo <span>veículo</span> está aqui.</h1>
     <p class="lead">Transparência, garantia e preço justo. Seminovos selecionados e oportunidades de repasse para você sair de carro novo hoje.</p>
-    <div class="ok"><span>✓ Garantia Siô</span><span>✓ Financiamento em até 48x</span><span>✓ Repasse com preço de oportunidade</span></div>
+    <div class="ok"><span>✓ Garantia Siô</span><span>✓ Financiamento em até 60x</span><span>✓ Repasse com preço de oportunidade</span></div>
   </div>
   <div class="pw"><div class="poster"><img src="image/hero.webp" alt="Pátio da Sio Veículos com carros seminovos" width="1400" height="933" fetchpriority="high"><span class="stk s1">🛡️ Garantia Siô</span><span class="stk s2">🔥 Repasse</span><span class="stk s3">⭐ Preço justo</span></div></div>
 </div></section>
@@ -320,7 +320,7 @@ header.scr .bar{height:58px}header.scr .bar img{height:40px}.bar,.bar img{transi
   <h2 class="rv">Como <span class="gold">comprar</span></h2>
   <div class="w3">
     <div class="wi rv"><em>1</em><b>Escolha o carro</b><span>Use a busca, o preço e os filtros do estoque.</span></div>
-    <div class="wi rv"><em>2</em><b>Simule a parcela</b><span>Informe a entrada e veja o valor estimado em 48x.</span></div>
+    <div class="wi rv"><em>2</em><b>Simule a parcela</b><span>Informe a entrada e veja o valor estimado em 60x.</span></div>
     <div class="wi rv"><em>3</em><b>Fale com a gente</b><span>Chame no WhatsApp e feche o negócio.</span></div>
   </div>
 </div></section>
@@ -506,7 +506,7 @@ const abrir=id=>{
     const e=num(ent.value),r=$("#res");
     if(!e||!preco||e>=preco){r.hidden=true;return}
     const i=.0189,n=48,p=((preco-e)*i)/(1-Math.pow(1+i,-n));
-    $("#pmt").textContent=`48x de R$ ${p.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}`;r.hidden=false;
+    $("#pmt").textContent=`60x de R$ ${p.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}`;r.hidden=false;
   });
   dlg.querySelector("[data-x]").onclick=()=>dlg.close();
   dlg.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
