@@ -188,7 +188,6 @@ dialog::backdrop{background:rgba(10,25,47,.55)}
     </div>
   </form>
 </dialog>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
 import {getFirestore,collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
@@ -368,12 +367,12 @@ $("#fi").addEventListener("change",async e=>{
   e.target.value="";$("#sv").disabled=false;
 });
 
-/* Recorta o carro da 1ª foto e assenta no piso do showroom */
+/* Recorta o carro da 1ª foto e encaixa no piso preservando a marca no alto */
 $("#btnShowroom")?.addEventListener("click",async()=>{
   if(!imgs.length)return;
   const btn=$("#btnShowroom");
   btn.disabled=true;$("#sv").disabled=true;
-  $("#pm").textContent="⏳ Recortando carro e assentando no piso do showroom Siô…";
+  $("#pm").textContent="⏳ Recortando carro e posicionando no showroom Siô…";
   try{
     const {removeBackground}=await import("https://esm.sh/@imgly/background-removal@1.4.5");
     const entradaLeve=await otimizarBase64(imgs[0],720,0.78);
@@ -394,18 +393,26 @@ $("#btnShowroom")?.addEventListener("click",async()=>{
 
     ctx.drawImage(bg,0,0,c.width,c.height);
 
-    const maxW=c.width*0.80,maxH=c.height*0.66;
+    /* Proporção universal para qualquer carro sem tampar o letreiro superior */
+    const maxW=c.width*0.66;
+    const maxH=c.height*0.46;
     const sc=Math.min(maxW/car.width,maxH/car.height);
     const w=car.width*sc,h=car.height*sc;
     const x=(c.width-w)/2;
-    const pisoY=c.height*0.855;
+    const pisoY=c.height*0.91;
     const y=pisoY-h;
 
     ctx.save();
-    ctx.fillStyle="rgba(0,0,0,0.58)";
-    ctx.filter="blur(12px)";
+    ctx.fillStyle="rgba(0,0,0,0.35)";
+    ctx.filter="blur(18px)";
     ctx.beginPath();
-    ctx.ellipse(c.width/2,pisoY+4,w*0.44,Math.max(10,h*0.055),0,0,Math.PI*2);
+    ctx.ellipse(c.width/2,pisoY+2,w*0.48,Math.max(12,h*0.08),0,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle="rgba(0,0,0,0.72)";
+    ctx.filter="blur(6px)";
+    ctx.beginPath();
+    ctx.ellipse(c.width/2,pisoY,w*0.40,Math.max(6,h*0.035),0,0,Math.PI*2);
     ctx.fill();
     ctx.restore();
 
@@ -413,7 +420,7 @@ $("#btnShowroom")?.addEventListener("click",async()=>{
 
     imgs[0]=c.toDataURL("image/jpeg",0.82);
     fotos();
-    $("#pm").textContent="Showroom Siô aplicado com carro apoiado no piso! ✔";
+    $("#pm").textContent="Showroom Siô aplicado com carro e marca em destaque! ✔";
   }catch(err){
     console.error(err);
     $("#pm").textContent="Erro ao gerar showroom. Confira se o arquivo image/showroom.jpg existe na pasta.";
