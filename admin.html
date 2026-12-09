@@ -320,6 +320,36 @@ function carregarImg(src){
   });
 }
 
+/* Remove sobras transparentes para alinhar os pneus no chão */
+function recortarSobrasTransparentes(img){
+  const c=document.createElement("canvas");
+  c.width=img.width;c.height=img.height;
+  const ctx=c.getContext("2d");
+  ctx.drawImage(img,0,0);
+
+  const {data,width,height}=ctx.getImageData(0,0,c.width,c.height);
+  let top=height,bottom=0,left=width,right=0;
+
+  for(let y=0;y<height;y++){
+    for(let x=0;x<width;x++){
+      if(data[(y*width+x)*4+3]>20){
+        if(x<left)left=x;
+        if(x>right)right=x;
+        if(y<top)top=y;
+        if(y>bottom)bottom=y;
+      }
+    }
+  }
+
+  if(right<=left||bottom<=top)return c;
+
+  const out=document.createElement("canvas");
+  out.width=right-left+1;
+  out.height=bottom-top+1;
+  out.getContext("2d").drawImage(c,left,top,out.width,out.height,0,0,out.width,out.height);
+  return out;
+}
+
 $("#fi").addEventListener("change",async e=>{
   const fs=[...e.target.files];if(!fs.length)return;
   if(imgs.length+fs.length>6){$("#pm").textContent="Limite de 6 fotos por veículo para manter o site rápido.";e.target.value="";return}
@@ -338,22 +368,25 @@ $("#fi").addEventListener("change",async e=>{
   e.target.value="";$("#sv").disabled=false;
 });
 
-/* Recorta o carro da 1ª foto e coloca maior e centralizado no showroom */
+/* Recorta o carro da 1ª foto e assenta no piso do showroom */
 $("#btnShowroom")?.addEventListener("click",async()=>{
   if(!imgs.length)return;
   const btn=$("#btnShowroom");
   btn.disabled=true;$("#sv").disabled=true;
-  $("#pm").textContent="⏳ Recortando carro e posicionando no showroom Siô…";
+  $("#pm").textContent="⏳ Recortando carro e assentando no piso do showroom Siô…";
   try{
     const {removeBackground}=await import("https://esm.sh/@imgly/background-removal@1.4.5");
     const entradaLeve=await otimizarBase64(imgs[0],720,0.78);
     const blobSemFundo=await removeBackground(entradaLeve);
     const urlCarro=URL.createObjectURL(blobSemFundo);
 
-    const [bg,car]=await Promise.all([
+    const [bg,carRaw]=await Promise.all([
       carregarImg("image/showroom.jpg"),
       carregarImg(urlCarro)
     ]);
+
+    const car=recortarSobrasTransparentes(carRaw);
+    URL.revokeObjectURL(urlCarro);
 
     const c=document.createElement("canvas");
     c.width=960;c.height=640;
@@ -361,26 +394,26 @@ $("#btnShowroom")?.addEventListener("click",async()=>{
 
     ctx.drawImage(bg,0,0,c.width,c.height);
 
-    /* Carro maior para preencher melhor a cena */
-    const maxW=c.width*0.86,maxH=c.height*0.76;
+    const maxW=c.width*0.80,maxH=c.height*0.66;
     const sc=Math.min(maxW/car.width,maxH/car.height);
     const w=car.width*sc,h=car.height*sc;
-    const x=(c.width-w)/2,y=c.height*0.93-h;
+    const x=(c.width-w)/2;
+    const pisoY=c.height*0.855;
+    const y=pisoY-h;
 
     ctx.save();
-    ctx.fillStyle="rgba(0,0,0,0.52)";
-    ctx.filter="blur(16px)";
+    ctx.fillStyle="rgba(0,0,0,0.58)";
+    ctx.filter="blur(12px)";
     ctx.beginPath();
-    ctx.ellipse(c.width/2,y+h*0.94,w*0.45,h*0.08,0,0,Math.PI*2);
+    ctx.ellipse(c.width/2,pisoY+4,w*0.44,Math.max(10,h*0.055),0,0,Math.PI*2);
     ctx.fill();
     ctx.restore();
 
     ctx.drawImage(car,x,y,w,h);
-    URL.revokeObjectURL(urlCarro);
 
     imgs[0]=c.toDataURL("image/jpeg",0.82);
     fotos();
-    $("#pm").textContent="Showroom Siô aplicado na capa com sucesso! ✔";
+    $("#pm").textContent="Showroom Siô aplicado com carro apoiado no piso! ✔";
   }catch(err){
     console.error(err);
     $("#pm").textContent="Erro ao gerar showroom. Confira se o arquivo image/showroom.jpg existe na pasta.";
