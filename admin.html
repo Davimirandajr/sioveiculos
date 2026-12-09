@@ -1,436 +1,234 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão Sio | Admin Profissional</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <style>
-        body { background-color: #020617; color: white; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
-        .tab-btn.active { border-bottom: 3px solid #f2c94c; color: #f2c94c; }
-        .input-admin { background: #0a192f; border: 1px solid #1e293b; padding: 0.75rem; border-radius: 0.5rem; width: 100%; color: white; outline: none; font-size: 14px; }
-        .input-admin:focus { border-color: #f2c94c; }
-        .card-lead { background: rgba(255,255,255,0.03); border-left: 4px solid #f2c94c; border-radius: 1rem; }
-        .hidden-auth { display: none !important; }
-        .gold-text { color: #f2c94c; }
-        .img-lead { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
-        .btn-edit { color: #f2c94c; background: rgba(242, 201, 76, 0.1); }
-        .preview-badge { position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.85); color: #f2c94c; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(242, 201, 76, 0.3); pointer-events: none; }
-        .preview-main-badge { background: #f2c94c !important; color: black !important; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel Siô | Sio Veículos</title>
+<link rel="icon" href="image/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f2c94c;--orange:#ff8a1f;--ink:#0a192f;--blue:#143a9c;--bg:#f3f6fc;--line:rgba(10,25,47,.12);--muted:#64748b}
+*{box-sizing:border-box;margin:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+body:has(dialog[open]){overflow:hidden}
+img{max-width:100%;display:block}button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:0;cursor:pointer;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.74rem;padding:.8rem 1.3rem;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--orange));color:var(--ink);box-shadow:0 4px 14px rgba(255,138,31,.3);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.o{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+.btn.o:hover{background:var(--blue);color:#fff}
+.btn.r{background:#fff;color:#dc2626;border:2px solid #fecaca;box-shadow:none}.btn.r:hover{background:#dc2626;color:#fff}
+.btn.sm{padding:.5rem .9rem;font-size:.66rem}
+.field{width:100%;background:#fff;border:1px solid rgba(10,25,47,.18);border-radius:12px;padding:.75rem .95rem;outline:0;font-size:.88rem;transition:border-color .2s}
+.field:focus{border-color:var(--orange)}
+label.l{display:block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.35rem}
+.xad{height:8px;background:repeating-conic-gradient(#e11d2e 0 25%,#fff 0 50%) 0 0/16px 16px}
+header{background:#fff;box-shadow:0 2px 14px rgba(10,25,47,.06);position:sticky;top:0;z-index:20}
+.bar{max-width:1200px;margin:0 auto;padding:0 20px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.bar img{height:44px;width:auto}.bar b{font-weight:900;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
+.bar div{display:flex;align-items:center;gap:.8rem}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 80px}
+
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(50% 50% at 90% 0,rgba(255,196,40,.4),transparent),linear-gradient(180deg,#fff8e6,#f3f6fc)}
+.lbox{width:min(400px,100%);background:#fff;border-radius:24px;padding:2rem;box-shadow:0 24px 60px rgba(20,58,156,.18);text-align:center}
+.lbox img{height:90px;margin:0 auto 1rem}.lbox h1{font-size:1.3rem;font-weight:900;color:var(--blue)}
+.lbox p{font-size:.8rem;color:var(--muted);margin:.3rem 0 1.4rem}.lbox .field{margin-bottom:.7rem}.lbox .btn{width:100%;margin-top:.4rem}
+.err{color:#dc2626;font-size:.78rem;font-weight:700;margin-top:.7rem;min-height:1.2em}
+
+.top{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.top h1{font-size:clamp(1.4rem,4vw,2rem);font-weight:900;color:var(--blue);text-transform:uppercase}
+.top h1 span{color:#f26a00}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:1.4rem}
+.st{background:#fff;border-radius:16px;padding:1rem 1.2rem;box-shadow:0 4px 16px rgba(20,58,156,.07)}
+.st small{display:block;font-size:.62rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.st b{font-size:1.7rem;font-weight:900;color:var(--blue)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin-top:1rem}
+.c{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(20,58,156,.08)}
+.th{position:relative;aspect-ratio:4/3;background:#e8eef9}.th img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:var(--gold);font-size:.6rem;font-weight:900;text-transform:uppercase;padding:.25rem .65rem;border-radius:999px}
+.tag.rep{background:#ef4444;color:#fff}
+.cb{padding:1rem 1.1rem 1.2rem}.cb h3{font-size:.95rem;font-weight:800;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb p{font-size:.72rem;color:var(--muted);font-weight:600}.cb strong{display:block;font-size:1.2rem;font-weight:900;color:var(--blue);margin:.4rem 0 .8rem}
+.cb div{display:flex;gap:.5rem}.cb .btn{flex:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 0}
+
+dialog{border:0;padding:0;border-radius:22px;width:min(720px,94vw);max-height:92vh;overflow:auto;margin:auto;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(10,25,47,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.5rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.dh h2{font-size:1.1rem;font-weight:900;color:var(--blue);text-transform:uppercase}
+.xb{border:0;background:#eef2fa;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem}.xb:hover{background:#fecaca}
+#fm{display:grid;gap:14px;grid-template-columns:1fr 1fr;padding:1.5rem}.full{grid-column:1/-1}
+.ph{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:.7rem}
+.ph div{position:relative;width:92px;height:70px;border-radius:10px;overflow:hidden;background:#e8eef9}.ph img{width:100%;height:100%;object-fit:cover}
+.ph button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:.8rem;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ph i{position:absolute;left:4px;bottom:3px;background:var(--gold);font-size:.55rem;font-weight:900;font-style:normal;padding:.1rem .4rem;border-radius:999px}
+.up{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.up .field{flex:1 1 200px}
+.drop{border:2px dashed rgba(20,58,156,.3);background:#f6f9ff;color:var(--blue);border-radius:12px;padding:.7rem 1.1rem;font-size:.78rem;font-weight:800;cursor:pointer}
+.msg{font-size:.75rem;color:var(--muted);font-weight:600;min-height:1.2em}
+.acts{display:flex;gap:.7rem;justify-content:flex-end;padding-top:.4rem}
+@media(max-width:600px){#fm{grid-template-columns:1fr}}
+</style>
 </head>
-<body class="pb-20">
+<body>
 
-    <section id="login-screen" class="fixed inset-0 z-[100] bg-[#020617] flex items-center justify-center p-6">
-        <div class="max-w-md w-full bg-[#0a192f] p-8 rounded-3xl border border-white/10 shadow-2xl text-center">
-            <h2 class="text-2xl font-black uppercase italic mb-2">Sio <span class="text-[#f2c94c]">Gestor</span></h2>
-            <p class="text-[10px] opacity-50 uppercase tracking-widest mb-8">Acesso restrito ao administrador</p>
-            <div class="space-y-4">
-                <input type="email" id="login-email" placeholder="Seu e-mail" class="input-admin">
-                <input type="password" id="login-senha" placeholder="Sua senha" class="input-admin">
-                <button id="btnLogin" class="w-full bg-[#f2c94c] text-black font-black py-4 rounded-xl uppercase hover:bg-yellow-500 transition">Entrar no Painel</button>
-            </div>
-        </div>
-    </section>
+<section id="login" hidden>
+  <form class="lbox" id="fl">
+    <img src="image/logo.png" alt="Sio Veículos">
+    <h1>Painel Siô</h1><p>Acesso restrito à equipe.</p>
+    <input class="field" id="em" type="email" placeholder="E-mail" autocomplete="username" required>
+    <input class="field" id="pw" type="password" placeholder="Senha" autocomplete="current-password" required>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="err" id="le"></p>
+  </form>
+</section>
 
-    <div id="admin-content" class="hidden-auth">
-        <header class="bg-[#0a192f] border-b border-white/5 p-6 sticky top-0 z-50 shadow-xl">
-            <div class="max-w-6xl mx-auto flex justify-between items-center">
-                <h1 class="text-xl font-black italic uppercase tracking-tighter text-[#f2c94c]">Sio Admin</h1>
-                <button id="btnLogoutMain" class="text-[10px] bg-red-600/10 text-red-500 px-4 py-2 rounded-lg font-bold uppercase border border-red-500/20 hover:bg-red-600 transition">Sair</button>
-            </div>
-        </header>
-
-        <nav class="flex justify-center gap-8 bg-[#0a192f] border-b border-white/5 sticky top-[73px] z-40">
-            <button onclick="switchTab('estoque')" id="btn-estoque" class="tab-btn active py-4 px-6 text-xs uppercase font-black tracking-widest">Estoque & Edição</button>
-            <button onclick="switchTab('avaliacoes')" id="btn-avaliacoes" class="tab-btn py-4 px-6 text-xs uppercase font-black tracking-widest flex items-center gap-2">
-                Simulações & Leads <span id="countAv" class="bg-red-600 text-[9px] px-1.5 py-0.5 rounded-full hidden">0</span>
-            </button>
-        </nav>
-
-        <main class="max-w-6xl mx-auto p-4 lg:p-10">
-            
-            <section id="tab-estoque">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <div class="lg:col-span-1">
-                        <div class="bg-white/5 p-6 rounded-2xl border border-white/10 shadow-2xl sticky top-40">
-                            <h2 id="formTitle" class="text-lg font-bold mb-6 italic border-b border-[#f2c94c] inline-block uppercase">Novo Veículo</h2>
-                            <form id="formCadastro" class="space-y-4">
-                                <input type="hidden" id="edit-id">
-                                <div class="grid grid-cols-2 gap-2">
-                                    <input type="text" id="marca" placeholder="Marca" class="input-admin" required>
-                                    <input type="text" id="nome" placeholder="Nome" class="input-admin" required>
-                                </div>
-                                <input type="text" id="modelo" placeholder="Versão/Motor" class="input-admin" required>
-                                
-                                <div class="grid grid-cols-2 gap-2">
-                                    <input type="text" id="ano" placeholder="Ano" class="input-admin" required>
-                                    <input type="text" id="km" placeholder="KM" class="input-admin" required>
-                                </div>
-
-                                <div class="grid grid-cols-2 gap-2">
-                                    <input type="text" id="preco" placeholder="Preço" class="input-admin" required>
-                                    <select id="tipo" class="input-admin" required>
-                                        <option value="Venda">Garantia</option>
-                                        <option value="Repasse">Repasse</option>
-                                    </select>
-                                </div>
-
-                                <input type="text" id="detalhes" placeholder="Destaques" class="input-admin">
-
-                                <label class="flex items-center gap-2 text-xs font-bold uppercase text-orange-500 p-2 bg-orange-500/5 rounded border border-orange-500/20 cursor-pointer">
-                                    <input type="checkbox" id="ofertaFogo"> Ativar Oferta 🔥
-                                </label>
-
-                                <div class="p-4 border-2 border-dashed border-white/10 rounded-xl text-center bg-black/20">
-                                    <p class="text-[10px] uppercase font-bold mb-1 opacity-50">Fotos (Mínimo 6)</p>
-                                    <p class="text-[9px] text-[#f2c94c] mb-2 font-medium uppercase">Clique na foto para torná-la Principal</p>
-                                    <input type="file" id="fotos" multiple accept="image/*" class="text-[10px] w-full">
-                                    
-                                    <div id="previewContainer" class="grid grid-cols-3 gap-2 mt-4 hidden"></div>
-                                </div>
-                                <button type="submit" id="btnSalvar" class="w-full bg-[#f2c94c] text-black font-black py-4 rounded-xl uppercase hover:scale-105 transition">Publicar Agora</button>
-                                <button type="button" id="btnCancelarEdit" class="hidden w-full text-white/40 text-[10px] uppercase font-bold mt-2">Cancelar Edição</button>
-                            </form>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-2">
-                        <h3 class="text-sm font-black uppercase mb-6 opacity-40 italic">Veículos Publicados</h3>
-                        <div id="listaEstoque" class="space-y-4"></div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="tab-avaliacoes" class="hidden">
-                <h3 class="text-sm font-black uppercase mb-6 opacity-40 italic">Leads: Avaliações, Simulações e Consignados</h3>
-                <div id="listaLeads" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-            </section>
-
-        </main>
+<div id="app" hidden>
+  <header>
+    <div class="bar"><img src="image/logo.png" alt="Sio Veículos"><div><b>Painel de estoque</b><a class="btn o sm" href="index.html" target="_blank">Ver site</a><button class="btn o sm" id="out">Sair</button></div></div>
+    <div class="xad"></div>
+  </header>
+  <main class="wrap">
+    <div class="top">
+      <h1>Gerenciar <span>estoque</span></h1>
+      <button class="btn" id="novo">+ Novo veículo</button>
     </div>
+    <div class="stats">
+      <div class="st"><small>Total</small><b id="s1">0</b></div>
+      <div class="st"><small>Com garantia</small><b id="s2">0</b></div>
+      <div class="st"><small>Repasse</small><b id="s3">0</b></div>
+    </div>
+    <input class="field" id="q" type="search" placeholder="Buscar veículo no estoque…">
+    <div class="grid" id="lista"></div>
+  </main>
+</div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, updateDoc, onSnapshot, query, orderBy, deleteDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
-        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+<dialog id="dlg">
+  <div class="dh"><h2 id="dt">Novo veículo</h2><button class="xb" type="button" id="cx" aria-label="Fechar">✕</button></div>
+  <form id="fm">
+    <div class="full"><label class="l">Marca / Modelo / Versão</label><input class="field" id="nome" placeholder="Ex.: Chevrolet Onix 1.0 LT" required></div>
+    <div><label class="l">Ano</label><input class="field" id="ano" placeholder="2020/2021" required></div>
+    <div><label class="l">Preço (R$)</label><input class="field" id="preco" placeholder="45.000" inputmode="decimal" required></div>
+    <div><label class="l">Quilometragem</label><input class="field" id="km" placeholder="58.000" inputmode="numeric"></div>
+    <div><label class="l">Tipo</label><select class="field" id="tipo"><option value="Venda">Com garantia</option><option value="Repasse">Repasse 🔥</option></select></div>
+    <div><label class="l">Garantia</label><input class="field" id="garantia" placeholder="Ex.: 3 meses motor e câmbio"></div>
+    <div><label class="l">Chave reserva</label><input class="field" id="chave" placeholder="Ex.: Com chave reserva"></div>
+    <div class="full"><label class="l">Detalhes (opcional)</label><textarea class="field" id="detalhes" rows="3" placeholder="Opcionais, revisões, observações…"></textarea></div>
+    <div class="full">
+      <label class="l">Fotos (a primeira é a capa)</label>
+      <div class="ph" id="ph"></div>
+      <div class="up">
+        <label class="drop">📷 Enviar fotos<input type="file" id="fi" accept="image/*" multiple hidden></label>
+        <input class="field" id="url" placeholder="ou cole o link de uma foto">
+        <button class="btn o sm" type="button" id="addu">Adicionar</button>
+      </div>
+      <p class="msg" id="pm"></p>
+    </div>
+    <div class="acts full"><button class="btn o" type="button" id="cc">Cancelar</button><button class="btn" type="submit" id="sv">Salvar veículo</button></div>
+  </form>
+</dialog>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyBUXJgUdYaQIEKvsW2dvqN5SQNyJ-MY2v0",
-            authDomain: "sio-veiculos-sio.firebaseapp.com",
-            projectId: "sio-veiculos-sio",
-            storageBucket: "sio-veiculos-sio.firebasestorage.app",
-            messagingSenderId: "311148657897",
-            appId: "1:311148657897:web:9ad306adefab834a8c4478"
-        };
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+import {getFirestore,collection,onSnapshot,query,orderBy,addDoc,updateDoc,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-storage.js";
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
+const app=initializeApp({
+  apiKey:"AIzaSyBUXJgUdYaQIEKvsW2dvqN5SQNyJ-MY2v0",
+  authDomain:"sio-veiculos-sio.firebaseapp.com",
+  projectId:"sio-veiculos-sio",
+  storageBucket:"sio-veiculos-sio.firebasestorage.app",
+  messagingSenderId:"311148657897",
+  appId:"1:311148657897:web:9ad306adefab834a8c4478"
+});
+const db=getFirestore(app),auth=getAuth(app),st=getStorage(app);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cars=[],imgs=[],editId=null,unsub=null;
 
-        let arquivosImagensAtuais = [];
+/* login */
+onAuthStateChanged(auth,u=>{
+  $("#login").hidden=!!u;$("#app").hidden=!u;
+  if(u&&!unsub)unsub=onSnapshot(query(collection(db,"estoque"),orderBy("criadoEm","desc")),s=>{cars=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{$("#lista").innerHTML='<p class="empty">Sem permissão para ler o estoque.</p>'});
+  if(!u&&unsub){unsub();unsub=null}
+});
+$("#fl").addEventListener("submit",async e=>{
+  e.preventDefault();$("#le").textContent="";
+  try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}
+  catch{$("#le").textContent="E-mail ou senha incorretos."}
+});
+$("#out").onclick=()=>signOut(auth);
 
-        // MÁSCARA KM
-        const inputKm = document.getElementById('km');
-        if(inputKm) {
-            inputKm.addEventListener('input', (e) => {
-                let value = e.target.value.replace(/\D/g, '');
-                if(value === '') { e.target.value = ''; return; }
-                e.target.value = new Intl.NumberFormat('pt-BR').format(parseInt(value));
-            });
-        }
+/* lista */
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  $("#s1").textContent=cars.length;
+  $("#s3").textContent=cars.filter(c=>c.tipo==="Repasse").length;
+  $("#s2").textContent=cars.length-$("#s3").textContent;
+  const l=cars.filter(c=>String(c.nome||"").toLowerCase().includes(q));
+  $("#lista").innerHTML=l.length?l.map(c=>{
+    const rep=c.tipo==="Repasse";
+    return `<article class="c"><div class="th"><span class="tag${rep?" rep":""}">${rep?"Repasse":"Com garantia"}</span><img src="${esc((c.imagens||[])[0]||"image/logo.png")}" alt="" loading="lazy" decoding="async"></div>
+    <div class="cb"><h3>${esc(c.nome)}</h3><p>${esc(c.ano)} · ${esc(c.km)} km</p><strong>R$ ${esc(c.preco)}</strong>
+    <div><button class="btn o sm" data-e="${esc(c.id)}">Editar</button><button class="btn r sm" data-d="${esc(c.id)}">Excluir</button></div></div></article>`}).join(""):`<p class="empty">Nenhum veículo encontrado.</p>`;
+}
+$("#q").addEventListener("input",render);
+$("#lista").addEventListener("click",async e=>{
+  const eb=e.target.closest("[data-e]"),db_=e.target.closest("[data-d]");
+  if(eb)abrir(cars.find(c=>c.id===eb.dataset.e));
+  if(db_){const c=cars.find(x=>x.id===db_.dataset.d);
+    if(c&&confirm(`Excluir "${c.nome}" do estoque?`))try{await deleteDoc(doc(db,"estoque",c.id))}catch{alert("Não foi possível excluir. Verifique sua permissão.")}}
+});
 
-        // PREVIEW FOTOS
-        const inputFotos = document.getElementById('fotos');
-        const previewContainer = document.getElementById('previewContainer');
+/* formulário */
+const F=["nome","ano","preco","km","tipo","garantia","chave","detalhes"];
+function fotos(){
+  $("#ph").innerHTML=imgs.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button type="button" data-r="${i}" aria-label="Remover">×</button>${i?"":"<i>CAPA</i>"}</div>`).join("");
+}
+function abrir(c){
+  editId=c?.id||null;imgs=[...(c?.imagens||[])];
+  $("#dt").textContent=c?"Editar veículo":"Novo veículo";
+  F.forEach(k=>$("#"+k).value=c?.[k]??(k==="tipo"?"Venda":""));
+  $("#pm").textContent="";fotos();$("#dlg").showModal();
+}
+$("#novo").onclick=()=>abrir();
+$("#cx").onclick=$("#cc").onclick=()=>$("#dlg").close();
+$("#ph").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){imgs.splice(+b.dataset.r,1);fotos()}});
+$("#addu").onclick=()=>{const u=$("#url").value.trim();if(/^https?:\/\//.test(u)){imgs.push(u);$("#url").value="";fotos()}else $("#pm").textContent="Cole um link que comece com http."};
 
-        if(inputFotos) {
-            inputFotos.addEventListener('change', async (e) => {
-                const files = Array.from(e.target.value ? e.target.files : []);
-                arquivosImagensAtuais = [];
-                for (let file of files) {
-                    const base64 = await fileToBase64(file);
-                    arquivosImagensAtuais.push({ file: file, base64: base64 });
-                }
-                renderizarPrevisualizacao();
-            });
-        }
+async function comprimir(f){
+  const b=await createImageBitmap(f),k=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement("canvas");
+  c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,"image/jpeg",.82));
+}
+$("#fi").addEventListener("change",async e=>{
+  const fs=[...e.target.files];if(!fs.length)return;
+  $("#sv").disabled=true;
+  try{
+    for(let i=0;i<fs.length;i++){
+      $("#pm").textContent=`Enviando foto ${i+1} de ${fs.length}…`;
+      const r=ref(st,`estoque/${Date.now()}-${i}.jpg`);
+      await uploadBytes(r,await comprimir(fs[i]),{contentType:"image/jpeg"});
+      imgs.push(await getDownloadURL(r));fotos();
+    }
+    $("#pm").textContent="Fotos enviadas e otimizadas ✔";
+  }catch{$("#pm").textContent="Não foi possível enviar. Ative o Storage no Firebase ou use o link da foto."}
+  e.target.value="";$("#sv").disabled=false;
+});
 
-        const fileToBase64 = (file) => {
-            return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onload = (e) => resolve(e.target.result);
-            });
-        };
-
-        window.definirComoPrincipal = (indexSelecionado) => {
-            if (indexSelecionado === 0) return;
-            const item = arquivosImagensAtuais.splice(indexSelecionado, 1)[0];
-            arquivosImagensAtuais.unshift(item);
-            renderizarPrevisualizacao();
-        };
-
-        const renderizarPrevisualizacao = () => {
-            if(!previewContainer) return;
-            previewContainer.innerHTML = '';
-            if (arquivosImagensAtuais.length > 0) {
-                previewContainer.classList.remove('hidden');
-                arquivosImagensAtuais.forEach((item, index) => {
-                    const div = document.createElement('div');
-                    div.className = 'relative aspect-[4/3] rounded-lg overflow-hidden border border-white/10 cursor-pointer hover:scale-95 transition group';
-                    div.setAttribute('onclick', `definirComoPrincipal(${index})`);
-                    const isMain = index === 0;
-                    div.innerHTML = `
-                        <img src="${item.base64}" class="w-full h-full object-cover">
-                        <span class="${isMain ? 'preview-badge preview-main-badge' : 'preview-badge'}">${isMain ? '1ª (PRINCIPAL)' : `${index + 1}ª FOTO`}</span>
-                    `;
-                    previewContainer.appendChild(div);
-                });
-            } else {
-                previewContainer.classList.add('hidden');
-            }
-        };
-
-        // AUTH
-        document.getElementById('btnLogin').onclick = async () => {
-            const email = document.getElementById('login-email').value;
-            const senha = document.getElementById('login-senha').value;
-            try { await signInWithEmailAndPassword(auth, email, senha); } catch(e) { alert("Acesso Negado!"); }
-        };
-        document.getElementById('btnLogoutMain').onclick = () => signOut(auth);
-        onAuthStateChanged(auth, user => {
-            const content = document.getElementById('admin-content');
-            const login = document.getElementById('login-screen');
-            user ? (content.classList.remove('hidden-auth'), login.classList.add('hidden')) : (content.classList.add('hidden-auth'), login.classList.remove('hidden'));
-        });
-
-        // COMPRESSOR DE IMAGENS OTIMIZADO (MAX 600px LARGURA PARA NÃO ESTOURAR O FIREBASE)
-        const compressImageFromBase64 = (base64Str) => {
-            return new Promise((resolve) => {
-                if (!base64Str || base64Str.startsWith('http')) {
-                    resolve(base64Str);
-                    return;
-                }
-                const img = new Image();
-                img.src = base64Str;
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    const maxWidth = 600; // Reduzido de 800 para 600 para economizar espaço
-                    const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    resolve(canvas.toDataURL('image/jpeg', 0.5)); // Qualidade em 0.5 (perfeita para web/mobile e super leve)
-                };
-                img.onerror = () => resolve(base64Str);
-            });
-        };
-
-        // SALVAR ESTOQUE
-        const form = document.getElementById('formCadastro');
-        if(form) {
-            form.onsubmit = async (e) => {
-                e.preventDefault();
-                const editId = document.getElementById('edit-id').value;
-                const btn = document.getElementById('btnSalvar');
-                if(!editId && arquivosImagensAtuais.length < 6) return alert("Por favor, selecione ao menos 6 fotos!");
-                btn.disabled = true; btn.innerText = "PROCESSANDO...";
-                try {
-                    let data = {
-                        marca: document.getElementById('marca').value,
-                        nome: document.getElementById('nome').value,
-                        modelo: document.getElementById('modelo').value,
-                        ano: document.getElementById('ano').value,
-                        km: document.getElementById('km').value, 
-                        preco: document.getElementById('preco').value,
-                        tipo: document.getElementById('tipo').value,
-                        detalhes: document.getElementById('detalhes').value,
-                        oferta: document.getElementById('ofertaFogo').checked
-                    };
-                    if(arquivosImagensAtuais.length > 0) {
-                        const base64Imgs = [];
-                        for(let item of arquivosImagensAtuais) {
-                            base64Imgs.push(await compressImageFromBase64(item.base64));
-                        }
-                        data.imagens = base64Imgs;
-                    }
-                    if(editId) {
-                        await updateDoc(doc(db, "estoque", editId), data);
-                        alert("Atualizado!");
-                    } else {
-                        data.criadoEm = new Date();
-                        await addDoc(collection(db, "estoque"), data);
-                        alert("Publicado!");
-                    }
-                    resetForm();
-                } catch(err) { alert("Erro ao salvar."); }
-                btn.disabled = false;
-            };
-        }
-
-        // REALTIME ESTOQUE
-        onSnapshot(query(collection(db, "estoque"), orderBy("criadoEm", "desc")), (snapshot) => {
-            const container = document.getElementById('listaEstoque');
-            if(!container) return;
-            container.innerHTML = '';
-            snapshot.forEach(docSnap => {
-                const car = docSnap.data();
-                container.innerHTML += `
-                    <div class="bg-white/5 p-4 rounded-xl border border-white/10 flex justify-between items-center group">
-                        <div class="flex items-center gap-4">
-                            <img src="${car.imagens && car.imagens[0] ? car.imagens[0] : 'https://via.placeholder.com/80'}" class="w-16 h-12 object-cover rounded-lg">
-                            <div>
-                                <h4 class="font-bold text-[13px] uppercase">${car.nome}</h4>
-                                <p class="text-[10px] opacity-40 font-bold">${car.ano} • KM: ${car.km} • R$ ${car.preco}</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition">
-                            <button onclick="editarCarro('${docSnap.id}')" class="btn-edit p-2.5 rounded-lg"><i class="fa fa-edit"></i></button>
-                            <button onclick="deletarItem('estoque', '${docSnap.id}')" class="text-red-500 bg-red-500/10 p-2.5 rounded-lg"><i class="fa fa-trash"></i></button>
-                        </div>
-                    </div>`;
-            });
-        });
-
-        // REALTIME LEADS (UNIFICADO E PROTEGIDO CONTRA ERROS DE FORMATO)
-        onSnapshot(query(collection(db, "simulacoes"), orderBy("criadoEm", "desc")), (snapshot) => {
-            const container = document.getElementById('listaLeads');
-            const counter = document.getElementById('countAv');
-            if(!container) return;
-            
-            container.innerHTML = '';
-            counter.innerText = snapshot.size;
-            snapshot.size > 0 ? counter.classList.remove('hidden') : counter.classList.add('hidden');
-
-            snapshot.forEach(docSnap => {
-                const lead = docSnap.data();
-                
-                // Descobre o tipo de lead baseado nos campos salvos
-                let tipo = lead.tipoLead || "";
-                if(!tipo) {
-                    tipo = (lead.precoDesejado || lead.valorDesejado || lead.marcaModelo) ? 'Consignação' : 'Simulação';
-                }
-                
-                const isConsignacao = tipo.toLowerCase().includes('consigna') || tipo.toLowerCase().includes('anuncio') || tipo.toLowerCase().includes('anuncie');
-                const rawWhatsApp = lead.whatsappContato || lead.whatsapp || lead.telefone || "";
-                const linkWhatsApp = rawWhatsApp.replace(/\D/g,'');
-
-                // Carrega imagens do cliente se existirem
-                let fotosHtml = '';
-                if (lead.imagens && Array.isArray(lead.imagens) && lead.imagens.length > 0) {
-                    fotosHtml = `
-                        <div class="mt-3">
-                            <p class="text-[9px] uppercase text-gray-400 font-bold mb-1">Fotos do veículo enviado:</p>
-                            <div class="flex gap-1.5 overflow-x-auto pb-1 max-w-full snap-x">
-                                ${lead.imagens.map(img => `<img src="${img}" class="w-12 h-12 object-cover rounded border border-white/10 snap-start flex-shrink-0">`).join('')}
-                            </div>
-                        </div>`;
-                }
-
-                container.innerHTML += `
-                    <div class="card-lead p-6 space-y-4 bg-white/5 border border-white/10 rounded-xl" style="${isConsignacao ? 'border-left-color: #27ae60;' : ''}">
-                        <div class="flex justify-between items-start">
-                            <span class="text-black text-[9px] px-2 py-0.5 rounded uppercase font-black tracking-wide" style="background-color: ${isConsignacao ? '#27ae60' : '#f2c94c'}; color: ${isConsignacao ? 'white' : 'black'};">
-                                ${tipo}
-                            </span>
-                            <button onclick="deletarItem('simulacoes', '${docSnap.id}')" class="text-red-500 text-[10px] font-black hover:underline">EXCLUIR</button>
-                        </div>
-                        
-                        <h4 class="font-black uppercase text-sm" style="color: ${isConsignacao ? '#27ae60' : '#f2c94c'}">
-                            ${lead.veiculoNome || lead.marcaModelo || lead.carroNome || 'Veículo Cadastrado'}
-                        </h4>
-                        
-                        <div class="space-y-1 text-[11px] font-medium text-gray-300">
-                            <p><span class="opacity-40 font-bold uppercase">Cliente:</span> ${lead.clienteNome || lead.nome || 'Não informado'}</p>
-                            ${lead.clienteCpf && lead.clienteCpf !== "N/A" ? `<p><span class="opacity-40 font-bold uppercase">CPF:</span> ${lead.clienteCpf}</p>` : ''}
-                            ${lead.ano || lead.veiculoAno ? `<p><span class="opacity-40 font-bold uppercase">Ano:</span> ${lead.ano || lead.veiculoAno}</p>` : ''}
-                            ${lead.km || lead.veiculoKm ? `<p><span class="opacity-40 font-bold uppercase">KM:</span> ${lead.km || lead.veiculoKm}</p>` : ''}
-                            ${lead.precoDesejado || lead.valorDesejado ? `<p><span class="opacity-40 font-bold uppercase">Valor Pretendido:</span> R$ ${lead.precoDesejado || lead.valorDesejado}</p>` : ''}
-                            ${lead.valorEntrada && lead.valorEntrada !== "N/A" ? `<p><span class="opacity-40 font-bold uppercase">Entrada:</span> R$ ${lead.valorEntrada}</p>` : ''}
-                        </div>
-
-                        ${lead.valorParcelas || lead.detalhes || lead.observacoes ? `
-                            <div class="bg-black/30 p-3 rounded border border-white/5 text-[11px]">
-                                <p class="text-gray-400 font-bold uppercase text-[9px] mb-1">Mensagem/Detalhes</p>
-                                <p class="text-white italic">${lead.valorParcelas || lead.detalhes || lead.observacoes}</p>
-                            </div>
-                        ` : ''}
-
-                        ${fotosHtml}
-
-                        ${linkWhatsApp ? `
-                            <a href="https://wa.me/55${linkWhatsApp}" target="_blank" class="block w-full text-center py-3 rounded-lg font-black text-xs uppercase text-white bg-green-600 hover:bg-green-700 transition">
-                                <i class="fab fa-whatsapp mr-1 text-sm"></i> Chamar no WhatsApp
-                            </a>
-                        ` : ''}
-                    </div>`;
-            });
-        });
-
-        // WINDOW ACTIONS
-        window.editarCarro = async (id) => {
-            const docRef = await getDoc(doc(db, "estoque", id));
-            if(docRef.exists()) {
-                const car = docRef.data();
-                document.getElementById('edit-id').value = id;
-                document.getElementById('marca').value = car.marca;
-                document.getElementById('nome').value = car.nome;
-                document.getElementById('modelo').value = car.modelo;
-                document.getElementById('ano').value = car.ano;
-                document.getElementById('km').value = car.km; 
-                document.getElementById('preco').value = car.preco;
-                document.getElementById('tipo').value = car.tipo;
-                document.getElementById('detalhes').value = car.detalhes;
-                document.getElementById('ofertaFogo').checked = car.oferta;
-                
-                document.getElementById('formTitle').innerText = "Editando Carro";
-                document.getElementById('btnSalvar').innerText = "Atualizar Veículo";
-                document.getElementById('btnCancelarEdit').classList.remove('hidden');
-                
-                arquivosImagensAtuais = [];
-                if (car.imagens) {
-                    car.imagens.forEach(imgUrl => {
-                        arquivosImagensAtuais.push({ file: null, base64: imgUrl });
-                    });
-                    renderizarPrevisualizacao();
-                }
-                window.scrollTo({top: 0, behavior: 'smooth'});
-            }
-        };
-
-        window.deletarItem = async (col, id) => {
-            if(confirm("Excluir item permanentemente?")) {
-                await deleteDoc(doc(db, col, id));
-            }
-        };
-
-        window.switchTab = (tab) => {
-            document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(`tab-${tab}`).classList.remove('hidden');
-            document.getElementById(`btn-${tab}`).classList.add('active');
-        };
-
-        const resetForm = () => {
-            if(form) form.reset();
-            document.getElementById('fotos').value = "";
-            document.getElementById('edit-id').value = "";
-            document.getElementById('formTitle').innerText = "Novo Veículo";
-            document.getElementById('btnSalvar').innerText = "Publicar Agora";
-            document.getElementById('btnCancelarEdit').classList.add('hidden');
-            arquivosImagensAtuais = [];
-            if(previewContainer) {
-                previewContainer.innerHTML = '';
-                previewContainer.classList.add('hidden');
-            }
-        };
-
-        const btnCancel = document.getElementById('btnCancelarEdit');
-        if(btnCancel) btnCancel.onclick = resetForm;
-    </script>
+$("#fm").addEventListener("submit",async e=>{
+  e.preventDefault();$("#sv").disabled=true;
+  const d={imagens:imgs};F.forEach(k=>d[k]=$("#"+k).value.trim());
+  try{
+    if(editId)await updateDoc(doc(db,"estoque",editId),d);
+    else await addDoc(collection(db,"estoque"),{...d,criadoEm:serverTimestamp()});
+    $("#dlg").close();
+  }catch{$("#pm").textContent="Erro ao salvar. Verifique sua permissão no Firebase."}
+  $("#sv").disabled=false;
+});
+</script>
 </body>
 </html>
