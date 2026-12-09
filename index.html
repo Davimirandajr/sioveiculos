@@ -49,6 +49,7 @@ nav a:hover{color:#f26a00}
 .hero::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(19,58,156,.12);left:-120px;bottom:-170px}
 .hg{position:relative;z-index:1;display:grid;gap:36px;align-items:center}
 @media(min-width:900px){.hg{grid-template-columns:1.05fr 1fr}}
+  
 .eyebrow{display:inline-flex;align-items:center;gap:.4rem;background:#fff;color:var(--blue);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;padding:.4rem .9rem;border-radius:999px;margin-bottom:1rem}
 h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:900;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;color:var(--navy)}
 h1 span{color:#fff;text-shadow:0 3px 0 rgba(10,31,92,.25)}
@@ -289,7 +290,7 @@ header.scr .bar{height:58px}header.scr .bar img{height:40px}.bar,.bar img{transi
 
 <section class="stats"><div class="wrap sg">
   <div class="st rv"><i>🚗</i><b><span id="nCars" data-count="0">—</span></b><small>veículos no estoque</small></div>
-  <div class="st rv"><i>💳</i><b>até <span data-count="48" data-suf="x">0x</span></b><small>no financiamento</small></div>
+  <div class="st rv"><i>💳</i><b>até <span data-count="60" data-suf="x">0x</span></b><small>no financiamento</small></div>
   <div class="st rv"><i>🛡️</i><b>Garantia</b><small>nos veículos de venda</small></div>
   <div class="st rv"><i>💬</i><b>WhatsApp</b><small>atendimento direto</small></div>
 </div></section>
@@ -505,7 +506,7 @@ const abrir=id=>{
   ent.addEventListener("input",()=>{
     const e=num(ent.value),r=$("#res");
     if(!e||!preco||e>=preco){r.hidden=true;return}
-    const i=.0189,n=48,p=((preco-e)*i)/(1-Math.pow(1+i,-n));
+    const i=.0189,n=60,p=((preco-e)*i)/(1-Math.pow(1+i,-n));
     $("#pmt").textContent=`60x de R$ ${p.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}`;r.hidden=false;
   });
   dlg.querySelector("[data-x]").onclick=()=>dlg.close();
