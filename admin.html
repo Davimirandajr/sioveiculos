@@ -50,24 +50,28 @@ header{background:#fff;box-shadow:0 2px 14px rgba(10,25,47,.06);position:sticky;
 .th{position:relative;aspect-ratio:4/3;background:#e8eef9}.th img{width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;top:10px;left:10px;background:var(--gold);font-size:.6rem;font-weight:900;text-transform:uppercase;padding:.25rem .65rem;border-radius:999px}
 .tag.rep{background:#ef4444;color:#fff}
-.cb{padding:1rem 1.1rem 1.2rem}.cb h3{font-size:.95rem;font-weight:800;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb{padding:1rem 1.1rem 1.2rem}
+.cb small{display:block;font-size:.65rem;font-weight:800;color:#f26a00;text-transform:uppercase;letter-spacing:.06em}
+.cb h3{font-size:.95rem;font-weight:800;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cb p{font-size:.72rem;color:var(--muted);font-weight:600}.cb strong{display:block;font-size:1.2rem;font-weight:900;color:var(--blue);margin:.4rem 0 .8rem}
 .cb div{display:flex;gap:.5rem}.cb .btn{flex:1}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 0}
 
-dialog{border:0;padding:0;border-radius:22px;width:min(720px,94vw);max-height:92vh;overflow:auto;margin:auto;background:#fff;color:var(--ink)}
+dialog{border:0;padding:0;border-radius:22px;width:min(740px,94vw);max-height:92vh;overflow:auto;margin:auto;background:#fff;color:var(--ink)}
 dialog::backdrop{background:rgba(10,25,47,.55)}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.5rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
 .dh h2{font-size:1.1rem;font-weight:900;color:var(--blue);text-transform:uppercase}
 .xb{border:0;background:#eef2fa;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem}.xb:hover{background:#fecaca}
 #fm{display:grid;gap:14px;grid-template-columns:1fr 1fr;padding:1.5rem}.full{grid-column:1/-1}
 .ph{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:.7rem}
-.ph div{position:relative;width:92px;height:70px;border-radius:10px;overflow:hidden;background:#e8eef9}.ph img{width:100%;height:100%;object-fit:cover}
+.ph div{position:relative;width:105px;height:78px;border-radius:10px;overflow:hidden;background:#e8eef9;border:1px solid var(--line)}.ph img{width:100%;height:100%;object-fit:cover}
 .ph button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:.8rem;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .ph i{position:absolute;left:4px;bottom:3px;background:var(--gold);font-size:.55rem;font-weight:900;font-style:normal;padding:.1rem .4rem;border-radius:999px}
 .up{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.up .field{flex:1 1 200px}
 .drop{border:2px dashed rgba(20,58,156,.3);background:#f6f9ff;color:var(--blue);border-radius:12px;padding:.7rem 1.1rem;font-size:.78rem;font-weight:800;cursor:pointer}
-.msg{font-size:.75rem;color:var(--muted);font-weight:600;min-height:1.2em}
+.sw-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;background:#fff8e6;border:1px solid #f6d98a;border-radius:12px;padding:.65rem .9rem;margin-top:.6rem}
+.sw-box span{font-size:.74rem;font-weight:700;color:#92400e}
+.msg{font-size:.75rem;color:var(--blue);font-weight:700;min-height:1.2em;margin-top:.4rem}
 .acts{display:flex;gap:.7rem;justify-content:flex-end;padding-top:.4rem}
 @media(max-width:600px){#fm{grid-template-columns:1fr}}
 </style>
@@ -100,7 +104,7 @@ dialog::backdrop{background:rgba(10,25,47,.55)}
       <div class="st"><small>Com garantia</small><b id="s2">0</b></div>
       <div class="st"><small>Repasse</small><b id="s3">0</b></div>
     </div>
-    <input class="field" id="q" type="search" placeholder="Buscar veículo no estoque…">
+    <input class="field" id="q" type="search" placeholder="Buscar veículo por marca, modelo ou ano…">
     <div class="grid" id="lista"></div>
   </main>
 </div>
@@ -108,33 +112,87 @@ dialog::backdrop{background:rgba(10,25,47,.55)}
 <dialog id="dlg">
   <div class="dh"><h2 id="dt">Novo veículo</h2><button class="xb" type="button" id="cx" aria-label="Fechar">✕</button></div>
   <form id="fm">
-    <div class="full"><label class="l">Marca / Modelo / Versão</label><input class="field" id="nome" placeholder="Ex.: Chevrolet Onix 1.0 LT" required></div>
-    <div><label class="l">Ano</label><input class="field" id="ano" placeholder="2020/2021" required></div>
-    <div><label class="l">Preço (R$)</label><input class="field" id="preco" placeholder="45.000" inputmode="decimal" required></div>
-    <div><label class="l">Quilometragem</label><input class="field" id="km" placeholder="58.000" inputmode="numeric"></div>
-    <div><label class="l">Tipo</label><select class="field" id="tipo"><option value="Venda">Com garantia</option><option value="Repasse">Repasse 🔥</option></select></div>
-    <div><label class="l">Garantia</label><input class="field" id="garantia" placeholder="Ex.: 3 meses motor e câmbio"></div>
-    <div><label class="l">Chave reserva</label><input class="field" id="chave" placeholder="Ex.: Com chave reserva"></div>
-    <div class="full"><label class="l">Detalhes (opcional)</label><textarea class="field" id="detalhes" rows="3" placeholder="Opcionais, revisões, observações…"></textarea></div>
+    <div>
+      <label class="l">Marca</label>
+      <input class="field" id="marca" list="marcas-list" placeholder="Ex.: Chevrolet, Fiat, Toyota" required>
+      <datalist id="marcas-list">
+        <option value="Chevrolet"><option value="Fiat"><option value="Volkswagen">
+        <option value="Ford"><option value="Hyundai"><option value="Honda">
+        <option value="Toyota"><option value="Renault"><option value="Nissan">
+        <option value="Jeep"><option value="Peugeot"><option value="Citroën">
+        <option value="Mitsubishi"><option value="Kia"><option value="BMW">
+        <option value="Mercedes-Benz"><option value="Audi"><option value="BYD">
+        <option value="Chery"><option value="Suzuki">
+      </datalist>
+    </div>
+    <div>
+      <label class="l">Modelo</label>
+      <input class="field" id="modelo" placeholder="Ex.: Onix, Saveiro, L200 Triton" required>
+    </div>
+    <div class="full">
+      <label class="l">Versão / Motor (opcional)</label>
+      <input class="field" id="versao" placeholder="Ex.: 1.0 LT Turbo Automático">
+    </div>
+    <div>
+      <label class="l">Ano (Fab/Mod)</label>
+      <input class="field" id="ano" placeholder="2021/2022" maxlength="9" inputmode="numeric" required>
+    </div>
+    <div>
+      <label class="l">Preço (R$)</label>
+      <input class="field" id="preco" placeholder="45.000,00" inputmode="numeric" required>
+    </div>
+    <div>
+      <label class="l">Quilometragem (km)</label>
+      <input class="field" id="km" placeholder="58.000" inputmode="numeric" required>
+    </div>
+    <div>
+      <label class="l">Categoria</label>
+      <select class="field" id="tipo">
+        <option value="Venda">Com garantia</option>
+        <option value="Repasse">Repasse 🔥</option>
+      </select>
+    </div>
+    <div>
+      <label class="l">Garantia</label>
+      <input class="field" id="garantia" placeholder="Ex.: 3 meses motor e câmbio">
+    </div>
+    <div>
+      <label class="l">Chave reserva</label>
+      <select class="field" id="chave">
+        <option value="Com chave reserva">Com chave reserva</option>
+        <option value="Sem chave reserva">Sem chave reserva</option>
+        <option value="Consultar">Consultar</option>
+      </select>
+    </div>
+    <div class="full">
+      <label class="l">Detalhes / Opcionais (opcional)</label>
+      <textarea class="field" id="detalhes" rows="3" placeholder="Ar condicionado, direção hidráulica, multimídia, IPVA pago…"></textarea>
+    </div>
     <div class="full">
       <label class="l">Fotos (a primeira é a capa)</label>
       <div class="ph" id="ph"></div>
       <div class="up">
-        <label class="drop">📷 Enviar fotos<input type="file" id="fi" accept="image/*" multiple hidden></label>
+        <label class="drop">📷 Escolher fotos<input type="file" id="fi" accept="image/*" multiple hidden></label>
         <input class="field" id="url" placeholder="ou cole o link de uma foto">
         <button class="btn o sm" type="button" id="addu">Adicionar</button>
       </div>
+      <div class="sw-box" id="swBox" hidden>
+        <span>✨ Fundo Showroom automático na 1ª foto (capa)</span>
+        <button class="btn sm" type="button" id="btnShowroom">Aplicar fundo Siô na capa</button>
+      </div>
       <p class="msg" id="pm"></p>
     </div>
-    <div class="acts full"><button class="btn o" type="button" id="cc">Cancelar</button><button class="btn" type="submit" id="sv">Salvar veículo</button></div>
+    <div class="acts full">
+      <button class="btn o" type="button" id="cc">Cancelar</button>
+      <button class="btn" type="submit" id="sv">Salvar veículo</button>
+    </div>
   </form>
 </dialog>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-import {getFirestore,collection,onSnapshot,query,orderBy,addDoc,updateDoc,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+import {getFirestore,collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
-import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-storage.js";
 
 const app=initializeApp({
   apiKey:"AIzaSyBUXJgUdYaQIEKvsW2dvqN5SQNyJ-MY2v0",
@@ -144,15 +202,36 @@ const app=initializeApp({
   messagingSenderId:"311148657897",
   appId:"1:311148657897:web:9ad306adefab834a8c4478"
 });
-const db=getFirestore(app),auth=getAuth(app),st=getStorage(app);
+const db=getFirestore(app),auth=getAuth(app);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cars=[],imgs=[],editId=null,unsub=null;
 
-/* login */
+const tituloCarro=c=>[c.marca,c.modelo,c.versao].filter(Boolean).join(" ").trim()||c.nome||"Veículo";
+
+/* Máscaras automáticas */
+const maskPreco=v=>{const n=String(v||"").replace(/\D/g,"");return n?(Number(n)/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):""};
+const maskKm=v=>{const n=String(v||"").replace(/\D/g,"");return n?Number(n).toLocaleString("pt-BR"):""};
+const maskAno=v=>{const n=String(v||"").replace(/\D/g,"").slice(0,8);return n.length>4?`${n.slice(0,4)}/${n.slice(4)}`:n};
+
+$("#preco").addEventListener("input",e=>e.target.value=maskPreco(e.target.value));
+$("#km").addEventListener("input",e=>e.target.value=maskKm(e.target.value));
+$("#ano").addEventListener("input",e=>e.target.value=maskAno(e.target.value));
+$("#tipo").addEventListener("change",e=>{
+  if(e.target.value==="Repasse")$("#garantia").value="Sem garantia (Repasse)";
+  else if($("#garantia").value==="Sem garantia (Repasse)")$("#garantia").value="3 meses motor e câmbio";
+});
+
+/* Login e leitura em tempo real sem bloquear documentos antigos */
 onAuthStateChanged(auth,u=>{
   $("#login").hidden=!!u;$("#app").hidden=!u;
-  if(u&&!unsub)unsub=onSnapshot(query(collection(db,"estoque"),orderBy("criadoEm","desc")),s=>{cars=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{$("#lista").innerHTML='<p class="empty">Sem permissão para ler o estoque.</p>'});
+  if(u&&!unsub){
+    unsub=onSnapshot(collection(db,"estoque"),s=>{
+      cars=s.docs.map(d=>({id:d.id,...d.data()}));
+      cars.sort((a,b)=>(b.criadoEm?.seconds||0)-(a.criadoEm?.seconds||0));
+      render();
+    },()=>{$("#lista").innerHTML='<p class="empty">Sem permissão para ler o estoque.</p>'});
+  }
   if(!u&&unsub){unsub();unsub=null}
 });
 $("#fl").addEventListener("submit",async e=>{
@@ -162,17 +241,18 @@ $("#fl").addEventListener("submit",async e=>{
 });
 $("#out").onclick=()=>signOut(auth);
 
-/* lista */
+/* Lista */
 function render(){
   const q=$("#q").value.trim().toLowerCase();
   $("#s1").textContent=cars.length;
   $("#s3").textContent=cars.filter(c=>c.tipo==="Repasse").length;
   $("#s2").textContent=cars.length-$("#s3").textContent;
-  const l=cars.filter(c=>String(c.nome||"").toLowerCase().includes(q));
+  const l=cars.filter(c=>`${tituloCarro(c)} ${c.ano||""}`.toLowerCase().includes(q));
   $("#lista").innerHTML=l.length?l.map(c=>{
     const rep=c.tipo==="Repasse";
+    const nomePrincipal=c.modelo?[c.modelo,c.versao].filter(Boolean).join(" "):(c.nome||"");
     return `<article class="c"><div class="th"><span class="tag${rep?" rep":""}">${rep?"Repasse":"Com garantia"}</span><img src="${esc((c.imagens||[])[0]||"image/logo.png")}" alt="" loading="lazy" decoding="async"></div>
-    <div class="cb"><h3>${esc(c.nome)}</h3><p>${esc(c.ano)} · ${esc(c.km)} km</p><strong>R$ ${esc(c.preco)}</strong>
+    <div class="cb">${c.marca?`<small>${esc(c.marca)}</small>`:""}<h3>${esc(nomePrincipal)}</h3><p>${esc(c.ano||"-")} · ${esc(c.km||"0")} km</p><strong>R$ ${esc(c.preco||"0,00")}</strong>
     <div><button class="btn o sm" data-e="${esc(c.id)}">Editar</button><button class="btn r sm" data-d="${esc(c.id)}">Excluir</button></div></div></article>`}).join(""):`<p class="empty">Nenhum veículo encontrado.</p>`;
 }
 $("#q").addEventListener("input",render);
@@ -180,18 +260,26 @@ $("#lista").addEventListener("click",async e=>{
   const eb=e.target.closest("[data-e]"),db_=e.target.closest("[data-d]");
   if(eb)abrir(cars.find(c=>c.id===eb.dataset.e));
   if(db_){const c=cars.find(x=>x.id===db_.dataset.d);
-    if(c&&confirm(`Excluir "${c.nome}" do estoque?`))try{await deleteDoc(doc(db,"estoque",c.id))}catch{alert("Não foi possível excluir. Verifique sua permissão.")}}
+    if(c&&confirm(`Excluir "${tituloCarro(c)}" do estoque?`))try{await deleteDoc(doc(db,"estoque",c.id))}catch{alert("Não foi possível excluir.")}}
 });
 
-/* formulário */
-const F=["nome","ano","preco","km","tipo","garantia","chave","detalhes"];
+/* Formulário e Fotos otimizadas (sem precisar do Storage pago) */
+const F=["marca","modelo","versao","ano","preco","km","tipo","garantia","chave","detalhes"];
 function fotos(){
   $("#ph").innerHTML=imgs.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button type="button" data-r="${i}" aria-label="Remover">×</button>${i?"":"<i>CAPA</i>"}</div>`).join("");
+  $("#swBox").hidden=!imgs.length;
 }
 function abrir(c){
   editId=c?.id||null;imgs=[...(c?.imagens||[])];
   $("#dt").textContent=c?"Editar veículo":"Novo veículo";
-  F.forEach(k=>$("#"+k).value=c?.[k]??(k==="tipo"?"Venda":""));
+  F.forEach(k=>{
+    let val=c?.[k]??"";
+    if(!val&&k==="modelo"&&c?.nome)val=c.nome;
+    if(!val&&k==="tipo")val="Venda";
+    if(!val&&k==="garantia")val="3 meses motor e câmbio";
+    if(!val&&k==="chave")val="Com chave reserva";
+    $("#"+k).value=val;
+  });
   $("#pm").textContent="";fotos();$("#dlg").showModal();
 }
 $("#novo").onclick=()=>abrir();
@@ -199,34 +287,109 @@ $("#cx").onclick=$("#cc").onclick=()=>$("#dlg").close();
 $("#ph").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){imgs.splice(+b.dataset.r,1);fotos()}});
 $("#addu").onclick=()=>{const u=$("#url").value.trim();if(/^https?:\/\//.test(u)){imgs.push(u);$("#url").value="";fotos()}else $("#pm").textContent="Cole um link que comece com http."};
 
-async function comprimir(f){
-  const b=await createImageBitmap(f),k=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement("canvas");
-  c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);
-  return new Promise(r=>c.toBlob(r,"image/jpeg",.82));
+/* Comprime foto para caber com folga no Firestore gratuito */
+async function otimizarBase64(src,maxLado=820,qualidade=0.72){
+  const img=new Image();
+  img.crossOrigin="anonymous";
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=src});
+  const k=Math.min(1,maxLado/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",qualidade);
 }
+
 $("#fi").addEventListener("change",async e=>{
   const fs=[...e.target.files];if(!fs.length)return;
+  if(imgs.length+fs.length>6){$("#pm").textContent="Limite de 6 fotos por veículo para manter o site rápido.";e.target.value="";return}
   $("#sv").disabled=true;
   try{
     for(let i=0;i<fs.length;i++){
-      $("#pm").textContent=`Enviando foto ${i+1} de ${fs.length}…`;
-      const r=ref(st,`estoque/${Date.now()}-${i}.jpg`);
-      await uploadBytes(r,await comprimir(fs[i]),{contentType:"image/jpeg"});
-      imgs.push(await getDownloadURL(r));fotos();
+      $("#pm").textContent=`Processando foto ${i+1} de ${fs.length}…`;
+      const urlTemp=URL.createObjectURL(fs[i]);
+      const dataUrl=await otimizarBase64(urlTemp);
+      URL.revokeObjectURL(urlTemp);
+      imgs.push(dataUrl);
+      fotos();
     }
-    $("#pm").textContent="Fotos enviadas e otimizadas ✔";
-  }catch{$("#pm").textContent="Não foi possível enviar. Ative o Storage no Firebase ou use o link da foto."}
+    $("#pm").textContent="Fotos prontas ✔ (Dica: clique em 'Aplicar fundo Siô na capa' para colocar no showroom)";
+  }catch{$("#pm").textContent="Não foi possível ler a imagem."}
   e.target.value="";$("#sv").disabled=false;
 });
 
+/* Recorta o carro da 1ª foto (capa) e coloca automaticamente no showroom image/showroom.jpg */
+$("#btnShowroom").addEventListener("click",async()=>{
+  if(!imgs.length)return;
+  const btn=$("#btnShowroom");
+  btn.disabled=true;$("#sv").disabled=true;
+  $("#pm").textContent="⏳ Recortando carro e posicionando no showroom Siô (aguarde ~10s na 1ª vez)…";
+  try{
+    const {removeBackground}=await import("https://esm.sh/@imgly/background-removal@1.4.5");
+    const blobSemFundo=await removeBackground(imgs[0]);
+    const urlCarro=URL.createObjectURL(blobSemFundo);
+
+    const [bg,car]=await Promise.all([
+      new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src="image/showroom.jpg"}),
+      new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=urlCarro})
+    ]);
+
+    const c=document.createElement("canvas");
+    c.width=960;c.height=640;
+    const ctx=c.getContext("2d");
+
+    /* Desenha o galpão Showroom no fundo */
+    ctx.drawImage(bg,0,0,c.width,c.height);
+
+    /* Calcula proporção do carro no piso central */
+    const maxW=c.width*0.64,maxH=c.height*0.56;
+    const sc=Math.min(maxW/car.width,maxH/car.height);
+    const w=car.width*sc,h=car.height*sc;
+    const x=(c.width-w)/2,y=c.height*0.89-h;
+
+    /* Sombra realista embaixo dos pneus */
+    ctx.save();
+    ctx.fillStyle="rgba(0,0,0,0.48)";
+    ctx.filter="blur(14px)";
+    ctx.beginPath();
+    ctx.ellipse(c.width/2,y+h*0.93,w*0.44,h*0.09,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+
+    /* Desenha o carro recortado */
+    ctx.drawImage(car,x,y,w,h);
+    URL.revokeObjectURL(urlCarro);
+
+    imgs[0]=c.toDataURL("image/jpeg",0.80);
+    fotos();
+    $("#pm").textContent="Showroom Siô aplicado na capa com sucesso! ✔";
+  }catch(err){
+    console.error(err);
+    $("#pm").textContent="Erro ao gerar showroom. Confira se o arquivo image/showroom.jpg existe na pasta.";
+  }
+  btn.disabled=false;$("#sv").disabled=false;
+});
+
+/* Salvar no Firestore */
 $("#fm").addEventListener("submit",async e=>{
   e.preventDefault();$("#sv").disabled=true;
-  const d={imagens:imgs};F.forEach(k=>d[k]=$("#"+k).value.trim());
+  const d={imagens:imgs};
+  F.forEach(k=>d[k]=$("#"+k).value.trim());
+  d.nome=[d.marca,d.modelo,d.versao].filter(Boolean).join(" ");
+
+  const tamanhoBytes=new Blob([JSON.stringify(d)]).size;
+  if(tamanhoBytes>950000){
+    $("#pm").textContent="As fotos ficaram pesadas juntas. Remova 1 ou 2 fotos e tente salvar novamente.";
+    $("#sv").disabled=false;return;
+  }
+
   try{
-    if(editId)await updateDoc(doc(db,"estoque",editId),d);
+    if(editId)await updateDoc(doc(db,"estoque",editId),{...d,atualizadoEm:serverTimestamp()});
     else await addDoc(collection(db,"estoque"),{...d,criadoEm:serverTimestamp()});
     $("#dlg").close();
-  }catch{$("#pm").textContent="Erro ao salvar. Verifique sua permissão no Firebase."}
+  }catch(err){
+    console.error(err);
+    $("#pm").textContent="Erro ao salvar no banco. Verifique sua conexão.";
+  }
   $("#sv").disabled=false;
 });
 </script>
