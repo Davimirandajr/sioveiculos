@@ -436,7 +436,7 @@ function render(){
 }
 
 try{localStorage.removeItem("sio_cars")}catch(e){}
-const API="https://firestore.googleapis.com/v1/projects/sio-veiculos-sio/databases/(default)/documents/estoque?pageSize=300&key=AIzaSyBUXJgUdYaQIEKvsW2dvqN5SQNyJ-MY2v0";
+const API_BASE="https://firestore.googleapis.com/v1/projects/sio-veiculos-sio/databases/(default)/documents/estoque?pageSize=300&key=AIzaSyBUXJgUdYaQIEKvsW2dvqN5SQNyJ-MY2v0";
 const val=v=>{const k=Object.keys(v)[0],x=v[k];
   if(k==="arrayValue")return(x.values||[]).map(val);
   if(k==="mapValue")return Object.fromEntries(Object.entries(x.fields||{}).map(([a,b])=>[a,val(b)]));
@@ -446,11 +446,18 @@ const val=v=>{const k=Object.keys(v)[0],x=v[k];
   return x};
 (async()=>{
   try{
-    const r=await fetch(API,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;
-    const j=await r.json();
-    cars=(j.documents||[]).map(d=>({id:d.name.split("/").pop(),...Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,val(v)]))}))
+    let docs=[],token="";
+    do{
+      const url=token?`${API_BASE}&pageToken=${encodeURIComponent(token)}`:API_BASE;
+      const r=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(12000)});
+      if(!r.ok)throw new Error(`HTTP ${r.status}`);
+      const j=await r.json();
+      docs=docs.concat(j.documents||[]);
+      token=j.nextPageToken||"";
+    }while(token);
+    cars=docs.map(d=>({id:d.name.split("/").pop(),...Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,val(v)]))}))
       .sort((a,b)=>(Number(b.criadoEm)||0)-(Number(a.criadoEm)||0));
-    console.log("Firestore estoque (site):",cars.length,cars.map(c=>c.nome));
+    console.log("Total REST:",cars.length,cars.map(c=>c.id));
     render();
   }catch(e){
     console.error("Erro ao carregar estoque:",e);
