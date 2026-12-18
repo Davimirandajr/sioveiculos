@@ -5,17 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sio Veículos | Seminovos e Repasse em São Luís - MA</title>
 <meta name="description" content="Seminovos com garantia e oportunidades de repasse em São Luís - MA. Simule seu financiamento e fale direto com um consultor.">
-<meta name="theme-color" content="#050b18">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="image/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js">
+<link rel="preload" as="image" href="image/hero.webp" fetchpriority="high">
 <script>document.documentElement.className='js'</script>
 <style>
-:root{--gold:#f2c94c;--orange:#ff8a1f;--navy:#0a192f;--bg:#050b18;--card:#0b1a30;--line:rgba(255,255,255,.09);--muted:#94a3b8}
+:root{--gold:#f2c94c;--orange:#ff8a1f;--navy:#0a192f;--bg:#ffffff;--card:#ffffff;--ink:#0a192f;--blue:#143a9c;--line:rgba(10,25,47,.09);--muted:#64748b}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:#fff;line-height:1.5;overflow-x:hidden}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
 body:has(dialog[open]){overflow:hidden}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
@@ -24,12 +27,12 @@ button,input,select{font:inherit;color:inherit}
 .gold{color:var(--gold)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.76rem;padding:.9rem 1.5rem;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--orange));color:#111;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,138,31,.3)}
-.btn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--line)}
-.btn.ghost:hover{box-shadow:none;background:rgba(255,255,255,.12)}
+.btn.ghost{background:rgba(10,25,47,.06);color:#fff;border:1px solid var(--line)}
+.btn.ghost:hover{box-shadow:none;background:rgba(10,25,47,.12)}
 .btn.sm{padding:.65rem 1.1rem;font-size:.7rem}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-header{position:fixed;inset:0 0 auto;z-index:40;background:rgba(5,11,24,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:fixed;inset:0 0 auto;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
 .bar img{height:46px;width:auto}
 nav{display:none;gap:2rem;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
@@ -42,10 +45,10 @@ nav a:hover{color:var(--gold)}
 .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:1rem}
 h1{font-size:clamp(2.3rem,6vw,4.2rem);font-weight:900;line-height:1.03;letter-spacing:-.02em;text-transform:uppercase}
 h1 span{background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:#cbd5e1;max-width:34rem;margin:1.2rem 0 1.8rem;font-size:1.05rem}
+.lead{color:#475569;max-width:34rem;margin:1.2rem 0 1.8rem;font-size:1.05rem}
 .cta{display:flex;flex-wrap:wrap;gap:.7rem}
 .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
-.pill{font-size:.7rem;font-weight:600;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#e2e8f0}
+.pill{font-size:.7rem;font-weight:600;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:rgba(10,25,47,.04);color:#334155}
 .poster{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(242,201,76,.06)}
 .poster img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 
@@ -53,17 +56,17 @@ section{padding:72px 0}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.6rem}
 h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1}
 details{color:var(--muted);font-size:.8rem;max-width:26rem}
-summary{cursor:pointer;font-weight:700;color:#cbd5e1}
+summary{cursor:pointer;font-weight:700;color:#475569}
 details p{margin-top:.5rem}
 
 .tools{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.6rem}
 .search{position:relative;flex:1 1 240px}
 .search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.field{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;outline:0;font-size:.9rem;transition:border-color .2s}
+.field{width:100%;background:rgba(10,25,47,.05);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;outline:0;font-size:.9rem;transition:border-color .2s}
 .field:focus{border-color:var(--gold)}
 .search .field{padding-left:2.6rem;border-radius:999px}
 .chips{display:flex;gap:.5rem;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:.7rem 1.1rem;font-size:.75rem;font-weight:700;cursor:pointer;color:#cbd5e1;transition:.2s}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:.7rem 1.1rem;font-size:.75rem;font-weight:700;cursor:pointer;color:#475569;transition:.2s}
 .chip[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
 #count{color:var(--muted);font-size:.78rem;margin-bottom:1rem}
 
@@ -81,7 +84,7 @@ details p{margin-top:.5rem}
 .row{display:flex;justify-content:space-between;align-items:end;margin-top:1.1rem}
 .row small{display:block;font-size:.6rem;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.08em}
 .price{font-size:1.35rem;font-weight:900;color:var(--gold)}
-.more{font-size:.7rem;font-weight:700;color:#cbd5e1}
+.more{font-size:.7rem;font-weight:700;color:#475569}
 .card:hover .more{color:var(--gold)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 0}
 .sk{height:330px;border-radius:18px;background:linear-gradient(100deg,#0b1a30 30%,#12263f 50%,#0b1a30 70%);background-size:200% 100%;animation:sk 1.3s infinite linear}
@@ -91,10 +94,10 @@ details p{margin-top:.5rem}
 .sell{max-width:780px;margin:0 auto}
 .sell .head{display:block;text-align:center}
 .sell p.sub{color:var(--muted);margin-top:.6rem}
-form{display:grid;gap:12px;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.03);border:1px solid rgba(242,201,76,.2);border-radius:22px;padding:clamp(1.2rem,4vw,2.2rem);margin-top:1.8rem}
+form{display:grid;gap:12px;grid-template-columns:1fr 1fr;background:rgba(10,25,47,.03);border:1px solid rgba(242,201,76,.2);border-radius:22px;padding:clamp(1.2rem,4vw,2.2rem);margin-top:1.8rem}
 form .full{grid-column:1/-1}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.checks label{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:#cbd5e1}
+.checks label{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:#475569}
 .checks input{accent-color:var(--gold);width:1.05rem;height:1.05rem}
 .tip{font-size:.75rem;font-weight:700;color:var(--gold);background:rgba(242,201,76,.08);border:1px solid rgba(242,201,76,.2);border-radius:12px;padding:.8rem 1rem}
 .note{font-size:.72rem;color:var(--muted);text-align:center}
@@ -129,13 +132,13 @@ dialog::backdrop{background:rgba(2,6,23,.86)}
 .info h2{font-size:1.6rem;color:var(--gold)}
 .info .sub{color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:.3rem 0 1.2rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
-.box{background:rgba(255,255,255,.05);border-radius:12px;padding:.8rem 1rem}
+.box{background:rgba(10,25,47,.05);border-radius:12px;padding:.8rem 1rem}
 .box small{display:block;font-size:.58rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .box b{font-size:1.05rem;font-weight:900}
 .spec{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.2rem 0;font-size:.75rem;font-weight:700;text-transform:uppercase}
 .spec span{display:flex;align-items:center;gap:.5rem}.spec .ico{color:var(--gold)}
-.det{border-left:3px solid var(--gold);background:rgba(0,0,0,.25);padding:.9rem 1rem;font-size:.82rem;color:#cbd5e1;margin-bottom:1.2rem;white-space:pre-line}
-.sim{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:1.1rem;margin-bottom:1.2rem}
+.det{border-left:3px solid var(--gold);background:rgba(0,0,0,.25);padding:.9rem 1rem;font-size:.82rem;color:#475569;margin-bottom:1.2rem;white-space:pre-line}
+.sim{background:rgba(10,25,47,.04);border:1px solid var(--line);border-radius:16px;padding:1.1rem;margin-bottom:1.2rem}
 .sim h4{font-size:.78rem;font-weight:800;text-transform:uppercase;margin-bottom:.8rem}
 .res{margin-top:.9rem}.res[hidden]{display:none}
 .res small{font-size:.65rem;color:var(--muted);font-weight:700;text-transform:uppercase}
@@ -146,6 +149,38 @@ dialog::backdrop{background:rgba(2,6,23,.86)}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+.gold{color:#f26a00}h2{color:var(--blue)}
+header{box-shadow:0 2px 14px rgba(10,25,47,.06)}
+.xad{height:8px;background:repeating-conic-gradient(#e11d2e 0 25%,#fff 0 50%) 0 0/16px 16px}
+.btn{color:#0a192f;box-shadow:0 4px 14px rgba(255,138,31,.3)}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+.btn.ghost:hover{background:var(--blue);color:#fff;box-shadow:none}
+nav{color:#334155}nav a:hover{color:#f26a00}
+.hero{background:radial-gradient(55% 60% at 92% 8%,rgba(255,196,40,.45),transparent),radial-gradient(45% 55% at 0 100%,rgba(20,58,156,.12),transparent),linear-gradient(180deg,#fff8e6,#fff)}
+.eyebrow{color:#c2410c}h1{color:var(--blue)}
+h1 span{background:linear-gradient(180deg,#ffb020,#f26a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{background:#fff;border-color:rgba(20,58,156,.2);color:var(--blue);font-weight:700}
+.poster{border:6px solid #fff;box-shadow:0 24px 60px rgba(20,58,156,.25);transform:rotate(1.2deg)}
+.why{padding:0 0 8px}.w3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.wi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;box-shadow:0 6px 20px rgba(20,58,156,.07)}
+.wi b{display:block;color:var(--blue);font-weight:800}.wi span{font-size:.82rem;color:var(--muted)}
+.chip{background:#fff}.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.field{background:#fff;border-color:rgba(10,25,47,.15)}
+.card{box-shadow:0 6px 22px rgba(20,58,156,.08)}
+.card:hover{border-color:var(--orange);box-shadow:0 14px 34px rgba(20,58,156,.16)}
+.thumb{background:#e8eef9}.price{color:var(--blue)}
+.sk{background:linear-gradient(100deg,#eef2fa 30%,#f8faff 50%,#eef2fa 70%);background-size:200% 100%}
+#avaliar{background:linear-gradient(180deg,#eef4ff,#fff)}
+form{background:#fff;border-color:rgba(20,58,156,.15);box-shadow:0 14px 40px rgba(20,58,156,.1)}
+.tip{color:#92400e;background:#fff4d6;border-color:#f6d98a}
+footer{background:var(--blue);color:#fff}footer p,footer a.l{color:#c7d2fe}
+footer a.l:hover,.soc a:hover{color:var(--gold)}footer h4{color:var(--gold)}.copy{color:#93a4d8}
+footer img{background:#fff;border-radius:14px;padding:6px}
+dialog{background:#fff;color:var(--ink)}dialog::backdrop{background:rgba(10,25,47,.55)}
+.x{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.gal{background:#e8eef9}.info h2{color:var(--blue)}
+.det{background:#fff8e6}.sim{background:#f6f9ff}.res strong{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -165,7 +200,7 @@ dialog::backdrop{background:rgba(2,6,23,.86)}
   <a href="#"><img src="image/logo.png" alt="Sio Veículos"></a>
   <nav><a href="#estoque">Estoque</a><a href="#avaliar">Consigne seu carro</a><a href="#footer">Contato</a></nav>
   <a class="btn sm" href="https://wa.me/559884609395" target="_blank" rel="noopener">Fale com um consultor</a>
-</div></header>
+</div><div class="xad"></div></header>
 
 <main>
 <section class="hero"><div class="wrap">
@@ -180,6 +215,12 @@ dialog::backdrop{background:rgba(2,6,23,.86)}
     <div class="pills"><span class="pill">Garantia Siô</span><span class="pill">Financiamento em até 48x</span><span class="pill">Repasse com preço de oportunidade</span></div>
   </div>
   <div class="poster"><img src="image/hero.webp" alt="Pátio da Sio Veículos com carros seminovos" width="1400" height="933" fetchpriority="high"></div>
+</div></section>
+
+<section class="why"><div class="wrap w3">
+  <div class="wi rv"><b>🛡️ Garantia Siô</b><span>Veículos com garantia para você comprar tranquilo.</span></div>
+  <div class="wi rv"><b>💳 Financiamento fácil</b><span>Simule a parcela direto no site, em até 48x.</span></div>
+  <div class="wi rv"><b>🔥 Repasse</b><span>Oportunidades abaixo da tabela para quem busca preço.</span></div>
 </div></section>
 
 <section id="estoque"><div class="wrap">
@@ -223,6 +264,7 @@ dialog::backdrop{background:rgba(2,6,23,.86)}
 </div></section>
 </main>
 
+<div class="xad"></div>
 <footer id="footer"><div class="wrap">
   <div class="fgrid">
     <div>
@@ -284,6 +326,7 @@ function render(){
   vitrine.innerHTML=l.length?l.map(card).join(""):`<p class="empty">Nenhum veículo encontrado. Fale com a gente no WhatsApp, podemos buscar para você.</p>`;
 }
 
+try{localStorage.removeItem("sio_cars")}catch(e){}
 onSnapshot(collection(db,"estoque"),
   s=>{
     cars=s.docs.map(d=>({id:d.id,...d.data()}));
@@ -296,7 +339,7 @@ onSnapshot(collection(db,"estoque"),
     render();
   },
   err=>{
-    console.error("Erro ao ler estoque:",err);
+    console.error("Erro ao carregar estoque:",err);
     vitrine.innerHTML=`<p class="empty">Não foi possível carregar o estoque agora. Chame a gente no WhatsApp.</p>`;
   });
 
